@@ -36,37 +36,14 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
 
   return (
     <div
-      className="fixed inset-0 z-100 flex flex-col items-center justify-center bg-sf-darker overflow-hidden"
+      className="fixed inset-0 z-100 flex flex-col items-center justify-center overflow-hidden"
       style={{
+        backgroundColor: '#0e0e10',
         opacity:    phase === 'exit' ? 0 : 1,
         transform:  phase === 'exit' ? 'scale(1.04)' : 'scale(1)',
         transition: phase === 'exit' ? 'opacity 0.5s ease, transform 0.5s ease' : 'none',
       }}
     >
-      {/* Background glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: `
-            radial-gradient(ellipse 60% 60% at 50% 50%, rgba(255,106,0,0.12) 0%, transparent 70%),
-            radial-gradient(ellipse 30% 30% at 20% 80%, rgba(255,184,0,0.06) 0%, transparent 60%)
-          `,
-        }}
-      />
-
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: `
-            linear-gradient(rgba(255,106,0,0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,106,0,0.04) 1px, transparent 1px)
-          `,
-          backgroundSize: '60px 60px',
-          maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%)',
-        }}
-      />
-
       {/* Content */}
       <div
         className="relative z-10 flex flex-col items-center"
@@ -83,28 +60,28 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
 
         {/* Wordmark */}
         <h1
-          className="font-condensed font-black uppercase tracking-widest text-sf-text mb-2"
+          className="font-condensed font-black uppercase tracking-widest text-white mb-2"
           style={{ fontSize: 'clamp(32px, 6vw, 56px)' }}
         >
           Solar Flare
         </h1>
-        <p className="text-[12px] font-semibold tracking-[0.2em] uppercase text-sf-muted mb-12">
+        <p className="text-[12px] font-semibold tracking-[0.2em] uppercase mb-12" style={{ color: "#aaaaaa" }}>
           Esports
         </p>
 
         {/* Progress bar */}
-        <div className="w-48 h-0.5 bg-white/5 overflow-hidden">
+        <div className="w-48 h-1 overflow-hidden" style={{ backgroundColor: '#2a2a2e' }}>
           <div
             className="h-full transition-all duration-100 ease-linear"
             style={{
               width: `${progress}%`,
-              background: 'linear-gradient(90deg, #FF6A00, #FFB800)',
+              backgroundColor: '#FF6A00',
             }}
           />
         </div>
 
         {/* Loading text */}
-        <p className="text-[10px] font-bold tracking-[0.2em] uppercase text-sf-muted/40 mt-4">
+        <p className="text-[10px] font-bold tracking-[0.2em] uppercase mt-4" style={{ color: "#777777" }}>
           {progress < 100 ? 'Loading...' : 'Ready'}
         </p>
       </div>
@@ -112,26 +89,26 @@ export default function SplashScreen({ onComplete }: SplashScreenProps) {
       {/* Corner accents */}
       <div
         className="absolute top-6 left-6 w-8 h-8 border-t-2 border-l-2 pointer-events-none"
-        style={{ borderColor: 'rgba(255,106,0,0.3)' }}
+        style={{ borderColor: '#FF6A00' }}
       />
       <div
         className="absolute top-6 right-6 w-8 h-8 border-t-2 border-r-2 pointer-events-none"
-        style={{ borderColor: 'rgba(255,106,0,0.3)' }}
+        style={{ borderColor: '#FF6A00' }}
       />
       <div
         className="absolute bottom-6 left-6 w-8 h-8 border-b-2 border-l-2 pointer-events-none"
-        style={{ borderColor: 'rgba(255,106,0,0.3)' }}
+        style={{ borderColor: '#FF6A00' }}
       />
       <div
         className="absolute bottom-6 right-6 w-8 h-8 border-b-2 border-r-2 pointer-events-none"
-        style={{ borderColor: 'rgba(255,106,0,0.3)' }}
+        style={{ borderColor: '#FF6A00' }}
       />
 
       {/* Bottom tagline */}
       <p
         className="absolute bottom-10 text-[11px] font-semibold tracking-[0.15em] uppercase pointer-events-none"
         style={{
-          color: 'rgba(136,136,132,0.3)',
+          color: '#777777',
           opacity: phase === 'hold' ? 1 : 0,
           transition: 'opacity 0.4s ease',
         }}

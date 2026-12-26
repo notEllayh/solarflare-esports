@@ -16,6 +16,7 @@ import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
 import ScrollToTop from './components/ScrollToTop'
 import SplashScreen from './components/SplashScreen'
+import PageLoader from './components/PageLoader'
 import PageTransition from './components/PageTransition'
 
 // Lazy loaded pages — each becomes its own chunk
@@ -38,31 +39,6 @@ const CookiePolicyPage  = lazy(() => import('./pages/CookiePolicyPage'))
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
 // const MatchTrackerPage  = lazy(() => import('./pages/MatchTrackerPage'))
 const NotFoundPage      = lazy(() => import('./pages/NotFoundPage'))
-
-// Page loading fallback
-function PageLoader() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-sf-darker">
-      <div className="flex flex-col items-center gap-4">
-        <div
-          className="w-10 h-10 flex items-center justify-center text-white text-xs font-black animate-pulse"
-          style={{
-            background: 'linear-gradient(135deg, #FF6A00, #FFB800)',
-            clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)',
-          }}
-        >
-          SF
-        </div>
-        <div className="w-32 h-0.5 bg-white/5 overflow-hidden">
-          <div
-            className="h-full w-full animate-pulse"
-            style={{ background: 'linear-gradient(90deg, #FF6A00, #FFB800)' }}
-          />
-        </div>
-      </div>
-    </div>
-  )
-}
 
 function AnimatedRoutes() {
   const location = useLocation()

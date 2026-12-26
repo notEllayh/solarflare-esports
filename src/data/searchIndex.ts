@@ -73,10 +73,7 @@ export const searchIndex: SearchResult[] = [
   // Static pages
   { id: 'page-about',        title: 'About Us',       subtitle: 'Our story, mission and values',         category: 'Page', href: '/about',        emoji: '' },
   { id: 'page-shop',         title: 'Merch Store',    subtitle: 'Official Solar Flare merchandise',       category: 'Page', href: '/shop',          emoji: '' },
-  { id: 'page-flame',        title: 'Flame Society',  subtitle: 'Fan membership — perks and access',     category: 'Page', href: '/flame-society', emoji: '' },
   { id: 'page-gallery',      title: 'Gallery',        subtitle: 'Photos, highlights and media',          category: 'Page', href: '/gallery',       emoji: '' },
-  { id: 'page-matches',      title: 'Match Tracker',  subtitle: 'Live scores, fixtures and results',     category: 'Page', href: '/matches',       emoji: '' },
   { id: 'page-contact',      title: 'Contact',        subtitle: 'Get in touch with Solar Flare',         category: 'Page', href: '/contact',       emoji: '' },
-  { id: 'page-careers',      title: 'Careers',        subtitle: 'Open roles at Solar Flare Esports',     category: 'Page', href: '/careers',       emoji: '' },
   { id: 'page-partners',     title: 'Partners',       subtitle: 'Our sponsors and brand partners',       category: 'Page', href: '/partners',      emoji: '' },
 ] 

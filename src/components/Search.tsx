@@ -12,13 +12,13 @@ const fuse = new Fuse(searchIndex, {
 })
 
 const categoryColors: Record<string, string> = {
-  Player:   'bg-orange-500/15 text-sf-orange',
-  News:     'bg-blue-500/15 text-blue-400',
-  Division: 'bg-green-500/15 text-green-400',
-  Team:     'bg-green-500/15 text-green-400',
-  Partner:  'bg-yellow-500/15 text-yellow-400',
-  Career:   'bg-purple-500/15 text-purple-400',
-  Page:     'bg-white/5 text-sf-muted',
+  Player:   'bg-[#FF6A00] text-[#0e0e10]',
+  News:     'bg-[#2a2a2e] text-white',
+  Division: 'bg-[#2a2a2e] text-white',
+  Team:     'bg-[#2a2a2e] text-white',
+  Partner:  'bg-[#FFB800] text-[#0e0e10]',
+  Career:   'bg-[#2a2a2e] text-white',
+  Page:     'bg-[#2a2a2e] text-[#aaaaaa]',
 }
 
 interface SearchProps {
@@ -95,10 +95,10 @@ useEffect(() => {
   // Default suggestions when no query
   const suggestions: SearchResult[] = searchIndex.filter((s) =>
     [
-      'page-matches',
       'page-shop',
-      'page-flame',
+      'page-about',
       'page-gallery',
+      'page-partners',
       'player-vortex',
       'news-ffws-grand-finals-2026',
     ].includes(s.id)
@@ -110,16 +110,17 @@ useEffect(() => {
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-60 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 z-60"
+        style={{ backgroundColor: "#000000cc" }}
         onClick={onClose}
       />
 
       {/* Modal */}
       <div className="fixed top-[10%] left-1/2 -translate-x-1/2 z-70 w-full max-w-2xl px-4">
-        <div className="bg-sf-surface border border-sf-border shadow-2xl overflow-hidden">
+        <div className="overflow-hidden" style={{ backgroundColor: "#1a1a1d", borderTop: "4px solid #FF6A00", border: "2px solid #3a3a3f", borderTopColor: "#FF6A00", borderTopWidth: "4px" }}>
 
           {/* Input */}
-          <div className="flex items-center gap-3 px-5 py-4 border-b border-sf-border">
+          <div className="flex items-center gap-3 px-5 py-4 border-b-2 border-[#2a2a2e]">
             <SearchIcon size={18} className="text-sf-muted shrink-0" />
             <input
               ref={inputRef}
@@ -128,7 +129,7 @@ useEffect(() => {
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Search players, news, teams, pages..."
-              className="flex-1 bg-transparent text-sf-text text-[15px] outline-none placeholder:text-sf-muted/40"
+              className="flex-1 bg-transparent text-white text-[15px] outline-none placeholder:text-[#777777]"
             />
             {query && (
               <button
@@ -140,7 +141,7 @@ useEffect(() => {
             )}
             <button
               onClick={onClose}
-              className="text-[11px] font-bold tracking-widest uppercase text-sf-muted border border-white/10 px-3 py-1.5 hover:border-white/30 hover:text-sf-text transition-all duration-200 shrink-0"
+              className="text-[11px] font-bold tracking-widest uppercase text-sf-muted border-2 border-[#3a3a3f] px-3 py-1.5 hover:border-[#FF6A00] hover:text-sf-text transition-all duration-200 shrink-0"
             >
               Esc
             </button>
@@ -158,7 +159,7 @@ useEffect(() => {
                   <button
                     key={s.id}
                     onClick={() => handleSelect(s)}
-                    className="w-full flex items-center gap-4 px-3 py-3 hover:bg-sf-mid transition-colors duration-150 text-left group"
+                    className="w-full flex items-center gap-4 px-3 py-3 hover:bg-[#2a2a2e] transition-colors duration-150 text-left group"
                   >
                     <span className="text-[20px] w-8 text-center shrink-0">
                       <ArrowUpRight size={18} className="mx-auto text-sf-orange" />
@@ -190,7 +191,7 @@ useEffect(() => {
                     key={result.id}
                     onClick={() => handleSelect(result)}
                     className={`w-full flex items-center gap-4 px-3 py-3.5 transition-colors duration-100 text-left ${
-                      index === activeIndex ? 'bg-sf-mid' : 'hover:bg-sf-mid'
+                      index === activeIndex ? 'bg-[#2a2a2e]' : 'hover:bg-[#2a2a2e]'
                     }`}
                   >
                     <span className="text-[20px] w-8 text-center shrink-0">
@@ -218,7 +219,7 @@ useEffect(() => {
                 <p className="font-condensed font-black text-[24px] uppercase text-sf-muted mb-2">
                   No results
                 </p>
-                <p className="text-[13px] text-sf-muted/50">
+                <p className="text-[13px] text-[#aaaaaa]">
                   Try searching for a player, team, or page.
                 </p>
               </div>
@@ -226,20 +227,20 @@ useEffect(() => {
           </div>
 
           {/* Footer hints */}
-          <div className="flex items-center gap-5 px-5 py-3 border-t border-sf-border">
+          <div className="flex items-center gap-5 px-5 py-3 border-t-2 border-[#2a2a2e]">
             {[
               { key: '↑↓',  label: 'Navigate' },
               { key: '↵',   label: 'Select' },
               { key: 'Esc', label: 'Close' },
             ].map((hint) => (
               <div key={hint.key} className="flex items-center gap-1.5">
-                <kbd className="text-[10px] font-bold bg-sf-mid border border-white/10 px-1.5 py-0.5 text-sf-muted">
+                <kbd className="text-[10px] font-bold bg-[#2a2a2e] border border-[#3a3a3f] px-1.5 py-0.5 text-sf-muted">
                   {hint.key}
                 </kbd>
-                <span className="text-[11px] text-sf-muted/50">{hint.label}</span>
+                <span className="text-[11px] text-[#aaaaaa]">{hint.label}</span>
               </div>
             ))}
-            <span className="ml-auto text-[11px] text-sf-muted/30">
+            <span className="ml-auto text-[11px] text-[#777777]">
               Powered by Solar Flare Search
             </span>
           </div>
