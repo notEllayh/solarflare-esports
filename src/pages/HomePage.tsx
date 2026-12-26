@@ -1,13 +1,13 @@
-import SEO from '../components/SEO'
-import Hero from '../components/Hero'
-import StatsBar from '../components/StatsBar'
-import Divisions from '../components/Divisions'
-import Roster from '../components/Roster'
-import News from '../components/News'
-import SponsorsBar from '../components/SponorsBar'
-import NewsletterSignup from '../components/NewsletterSignup'
-import FeaturedVideos from '../components/FeaturedVideos'
-import FeaturedMerch from '../components/FeaturedMerch'
+import SEO from "../components/SEO";
+import Hero from "../components/Hero";
+import StatsBar from "../components/StatsBar";
+import Divisions from "../components/Divisions";
+import Roster from "../components/Roster";
+import News from "../components/News";
+// import SponsorsBar from "../components/SponorsBar";
+import NewsletterSignup from "../components/NewsletterSignup";
+import FeaturedVideos from "../components/FeaturedVideos";
+import FeaturedMerch from "../components/FeaturedMerch";
 
 export default function HomePage() {
   return (
@@ -18,7 +18,7 @@ export default function HomePage() {
         description="Solar Flare Esports — Born to compete. Built to win. Official home of Free Fire, Chess, eFootball and EA FC 25 competitive teams."
       />
       <Hero />
-      <SponsorsBar />
+      {/* <SponsorsBar /> */}
       <FeaturedMerch />
       <Divisions />
       <FeaturedVideos />
@@ -27,5 +27,5 @@ export default function HomePage() {
       <StatsBar />
       <NewsletterSignup />
     </>
-  )
-} 
+  );
+}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { Cookie } from 'lucide-react'
 
 export default function CookieBanner() {
   const [visible,  setVisible]  = useState(false)
@@ -56,7 +57,7 @@ export default function CookieBanner() {
           <div className="flex flex-col gap-4">
             {/* Text */}
             <div className="flex items-start gap-3">
-              <span className="text-[22px] shrink-0 mt-0.5">🍪</span>
+              <Cookie size={22} className="shrink-0 mt-0.5 text-sf-orange" />
               <div>
                 <h3 className="font-condensed font-bold text-[17px] uppercase text-sf-text leading-tight mb-1">
                   We use cookies

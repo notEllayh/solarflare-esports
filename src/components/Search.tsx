@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Search as SearchIcon, ArrowUpRight } from 'lucide-react'
 import Fuse from 'fuse.js'
 import { searchIndex, type SearchResult } from '../data/searchIndex'
 
@@ -119,7 +120,7 @@ useEffect(() => {
 
           {/* Input */}
           <div className="flex items-center gap-3 px-5 py-4 border-b border-sf-border">
-            <span className="text-sf-muted text-[18px] shrink-0">🔍</span>
+            <SearchIcon size={18} className="text-sf-muted shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -160,7 +161,7 @@ useEffect(() => {
                     className="w-full flex items-center gap-4 px-3 py-3 hover:bg-sf-mid transition-colors duration-150 text-left group"
                   >
                     <span className="text-[20px] w-8 text-center shrink-0">
-                      {s.emoji}
+                      <ArrowUpRight size={18} className="mx-auto text-sf-orange" />
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="font-condensed font-bold text-[16px] uppercase text-sf-text leading-tight">
@@ -193,7 +194,7 @@ useEffect(() => {
                     }`}
                   >
                     <span className="text-[20px] w-8 text-center shrink-0">
-                      {result.emoji}
+                      <ArrowUpRight size={18} className="mx-auto text-sf-orange" />
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className="font-condensed font-bold text-[16px] uppercase text-sf-text leading-tight truncate">

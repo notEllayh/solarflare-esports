@@ -1,70 +1,69 @@
-import { stats } from '../data/siteData'
+import { stats } from "../data/siteData";
+
+// Repeat the stats so one "half" of the track is wider than any screen,
+// then render that half twice so the loop is seamless.
+const half = [...stats, ...stats, ...stats];
+
+function StatItem({ value, label }: { value: string; label: string }) {
+  return (
+    <div
+      className="flex items-center gap-5 px-10 md:px-14 shrink-0"
+      style={{ borderRight: "3px solid #0e0e10" }}
+    >
+      <span
+        className="font-condensed font-black leading-none"
+        style={{ fontSize: "clamp(44px, 6vw, 68px)", color: "#0e0e10" }}
+      >
+        {value}
+      </span>
+      <span
+        className="font-condensed font-black text-[14px] md:text-[16px] tracking-[0.16em] uppercase leading-tight max-w-28"
+        style={{ color: "#0e0e10" }}
+      >
+        {label}
+      </span>
+    </div>
+  );
+}
 
 export default function StatsBar() {
   return (
-    <div className="bg-sf-surface border-y border-sf-border">
+    <div
+      className="sf-stats-wrap overflow-hidden py-8 md:py-10"
+      style={{ backgroundColor: "#FF6A00" }}
+      aria-label="Solar Flare stats"
+    >
+      <style>{`
+        @keyframes sf-stats-scroll {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
+        }
+        .sf-stats-track {
+          display: flex;
+          width: max-content;
+          animation: sf-stats-scroll 35s linear infinite;
+        }
+        .sf-stats-wrap:hover .sf-stats-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .sf-stats-track { animation: none; }
+        }
+      `}</style>
 
-      {/* Desktop — horizontal row */}
-      <div
-        className="hidden md:grid max-w-275 mx-auto"
-        style={{ gridTemplateColumns: `repeat(${stats.length}, 1fr)` }}
-      >
-        {stats.map((stat, i) => (
-          <div
-            key={stat.label}
-            className={`relative flex flex-col items-center justify-center gap-2 py-10 px-6 text-center group hover:bg-[#222226] transition-colors duration-200 ${
-              i < stats.length - 1 ? 'border-r border-sf-border' : ''
-            }`}
-          >
-            <div
-              className="absolute top-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-              style={{ background: 'linear-gradient(90deg, #FF6A00, #FFB800)' }}
-            />
-            <span
-              className="font-condensed font-black text-[52px] leading-none"
-              style={{
-                background: 'linear-gradient(90deg, #FF6A00, #FFB800)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              {stat.value}
-            </span>
-            <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-sf-muted">
-              {stat.label}
-            </span>
+      <div className="sf-stats-track">
+        {[0, 1].map((copy) => (
+          <div key={copy} className="flex shrink-0" aria-hidden={copy === 1}>
+            {half.map((stat, i) => (
+              <StatItem
+                key={`${copy}-${i}`}
+                value={stat.value}
+                label={stat.label}
+              />
+            ))}
           </div>
         ))}
       </div>
-
-      {/* Mobile — 2 column grid */}
-      <div className="md:hidden grid grid-cols-2">
-        {stats.map((stat, i) => (
-          <div
-            key={stat.label}
-            className="flex flex-col gap-1.5 px-6 py-7"
-            style={{
-              borderRight:  i % 2 === 0                  ? '1px solid #2a2a2e' : 'none',
-              borderBottom: i < stats.length - 2         ? '1px solid #2a2a2e' : 'none',
-            }}
-          >
-            <span
-              className="font-condensed font-black text-[40px] leading-none"
-              style={{
-                background: 'linear-gradient(90deg, #FF6A00, #FFB800)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              {stat.value}
-            </span>
-            <span className="text-[10px] font-bold tracking-[0.14em] uppercase text-sf-muted">
-              {stat.label}
-            </span>
-          </div>
-        ))}
-      </div>
-
     </div>
-  )
-} 
+  );
+}

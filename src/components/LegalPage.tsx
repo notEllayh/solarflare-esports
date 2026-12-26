@@ -1,11 +1,13 @@
-import { type LegalSection } from '../data/siteData'
+import { type LegalSection } from "../data/siteData";
+import PageHero from "./PageHero";
 
 interface LegalPageProps {
-  eyebrow: string
-  title: string
-  subtitle: string
-  lastUpdated: string
-  sections: LegalSection[]
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  lastUpdated: string;
+  sections: LegalSection[];
+  children?: React.ReactNode; // optional block shown between the banner and the policy text
 }
 
 export default function LegalPage({
@@ -14,52 +16,43 @@ export default function LegalPage({
   subtitle,
   lastUpdated,
   sections,
+  children,
 }: LegalPageProps) {
   return (
-    <div className="bg-sf-darker min-h-screen">
-      {/* Header */}
-      <div className="relative overflow-hidden pt-17 border-b border-sf-border">
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse 70% 60% at 50% 0%, rgba(255,106,0,0.07) 0%, transparent 70%)',
-          }}
-        />
-        <div className="relative max-w-275 mx-auto px-6 md:px-12 pt-14 pb-14">
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-sf-orange mb-3">
-            {eyebrow}
-          </p>
-          <h1
-            className="font-condensed font-black uppercase leading-none text-sf-text mb-4"
-            style={{ fontSize: 'clamp(44px, 7vw, 80px)' }}
-          >
-            {title}
-          </h1>
-          <p className="text-sf-muted text-[15px] max-w-xl leading-relaxed mb-5">
-            {subtitle}
-          </p>
-          <p className="text-[12px] text-sf-muted/50 tracking-wide">
-            Last updated: {lastUpdated}
-          </p>
-        </div>
-      </div>
+    <div style={{ backgroundColor: "#0e0e10", minHeight: "100vh" }}>
+      <PageHero eyebrow={eyebrow} title={title} subtitle={subtitle} />
+
+      {children}
 
       {/* Content */}
       <div className="max-w-275 mx-auto px-6 md:px-12 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-16">
+        <p
+          className="font-condensed font-black text-[14px] tracking-[0.14em] uppercase mb-10"
+          style={{ color: "#aaaaaa" }}
+        >
+          Last updated: {lastUpdated}
+        </p>
 
+        <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-12 lg:gap-16">
           {/* Sidebar — table of contents */}
           <div className="hidden lg:block">
             <div className="sticky top-24">
-              <p className="text-[10px] font-bold tracking-[0.18em] uppercase text-sf-muted mb-4">
+              <p
+                className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-4"
+                style={{ color: "#FF6A00" }}
+              >
                 Contents
               </p>
-              <nav className="flex flex-col gap-1">
+              <nav className="flex flex-col">
                 {sections.map((section, i) => (
                   <a
                     key={i}
                     href={`#section-${i}`}
-                    className="text-[12px] text-sf-muted hover:text-sf-text transition-colors duration-200 py-1.5 border-l-2 border-transparent hover:border-sf-orange pl-3"
+                    className="text-[14px] py-2 pl-4 hover:text-white hover:bg-[#1a1a1d] transition-colors duration-200"
+                    style={{
+                      color: "#aaaaaa",
+                      borderLeft: "3px solid #2a2a2e",
+                    }}
                   >
                     {section.title}
                   </a>
@@ -69,19 +62,27 @@ export default function LegalPage({
           </div>
 
           {/* Sections */}
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-10">
             {sections.map((section, i) => (
-              <div key={i} id={`section-${i}`} className="scroll-mt-24">
-                <div
-                  className="w-8 h-0.5 mb-4"
-                  style={{ background: 'linear-gradient(90deg, #FF6A00, #FFB800)' }}
-                />
-                <h2 className="font-condensed font-black text-[26px] uppercase text-sf-text mb-5 leading-tight">
+              <div
+                key={i}
+                id={`section-${i}`}
+                className="scroll-mt-24 p-6 md:p-8"
+                style={{
+                  backgroundColor: "#1a1a1d",
+                  borderLeft: "5px solid #FF6A00",
+                }}
+              >
+                <h2 className="font-condensed font-black text-[30px] uppercase text-white mb-4 leading-tight">
                   {section.title}
                 </h2>
                 <div className="flex flex-col gap-3">
                   {section.content.map((para, j) => (
-                    <p key={j} className="text-sf-muted text-[14px] leading-relaxed">
+                    <p
+                      key={j}
+                      className="text-[15px] leading-relaxed"
+                      style={{ color: "#cccccc" }}
+                    >
                       {para}
                     </p>
                   ))}
@@ -90,21 +91,24 @@ export default function LegalPage({
             ))}
 
             {/* Bottom contact strip */}
-            <div className="border-t border-sf-border pt-10 mt-4">
-              <p className="text-[13px] text-sf-muted leading-relaxed">
-                Questions about this page? Contact us at{' '}
-                
-                  <a
-                    href="mailto:legal@solarflare.com"
-                    className="text-sf-orange hover:underline"
-                  >
-                    legal@solarflare.com
-                  </a>
+            <div className="pt-8" style={{ borderTop: "2px solid #2a2a2e" }}>
+              <p
+                className="text-[15px] leading-relaxed"
+                style={{ color: "#aaaaaa" }}
+              >
+                Questions about this page? Contact us at{" "}
+                <a
+                  href="mailto:hello@solarflareesports.com"
+                  className="font-bold hover:underline"
+                  style={{ color: "#FF6A00" }}
+                >
+                  hello@solarflareesports.com
+                </a>
               </p>
             </div>
           </div>
         </div>
       </div>
     </div>
-  )
+  );
 }

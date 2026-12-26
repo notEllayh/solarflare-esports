@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
+import { countryLabel } from '../lib/country'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../context/useAuth'
 import SEO from '../components/SEO'
+import { Heart } from 'lucide-react'
 
 interface Stat   { label: string; value: string }
 interface Social { platform: string; handle: string; href: string }
@@ -176,7 +178,7 @@ export default function PlayerProfilePage() {
                 </div>
               )}
               <div className="absolute top-3 right-3 text-[24px]">
-                {player.country}
+                {countryLabel(player.country)}
               </div>
               <div
                 className="absolute inset-x-0 bottom-0 h-1/3"
@@ -275,9 +277,9 @@ export default function PlayerProfilePage() {
                 {favLoading ? (
                   <span className="w-4 h-4 border-2 border-current/30 border-t-current rounded-full animate-spin" />
                 ) : isFav ? (
-                  <>❤️ Favourited</>
+                  <><Heart size={14} fill="currentColor" /> Favourited</>
                 ) : (
-                  <>{user ? '🤍 Add to Favourites' : '🤍 Favourite'}</>
+                  <><Heart size={14} /> {user ? 'Add to Favourites' : 'Favourite'}</>
                 )}
               </button>
 

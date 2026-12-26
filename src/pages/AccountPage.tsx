@@ -4,6 +4,7 @@ import { useAuth } from '../context/useAuth'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
 import PageHero from '../components/PageHero'
+import { Flame, Shirt, User, Star } from 'lucide-react'
 
 interface Membership {
   tier:       string
@@ -33,9 +34,7 @@ interface FavouriteEntry {
   created_at: string
 }
 
-const tierBadges: Record<string, string> = {
-  spark: '🔥', flare: '⚡', solar: '☀️',
-}
+
 const tierColors: Record<string, string> = {
   spark: 'text-sf-orange', flare: 'text-yellow-400', solar: 'text-amber-300',
 }
@@ -226,7 +225,7 @@ export default function AccountPage() {
                     <p className="text-sf-muted text-[13px] mt-1">{user.email}</p>
                     {membership && (
                       <p className={`text-[12px] font-bold uppercase mt-2 ${tierColors[membership.tier] ?? 'text-sf-orange'}`}>
-                        {tierBadges[membership.tier]} {membership.plan_name} Member
+                        {membership.plan_name} Member
                       </p>
                     )}
                   </div>
@@ -234,16 +233,16 @@ export default function AccountPage() {
                   {/* Quick links */}
                   <div className="w-full flex flex-col gap-1 pt-4 border-t border-sf-border">
                     {[
-                      { label: 'Flame Society', href: '/flame-society', emoji: '🔥' },
-                      { label: 'Merch Store',   href: '/shop',          emoji: '👕' },
-                      { label: 'Roster',        href: '/roster',        emoji: '👤' },
+                      { label: 'Flame Society', href: '/flame-society', Icon: Flame },
+                      { label: 'Merch Store',   href: '/shop',          Icon: Shirt },
+                      { label: 'Roster',        href: '/roster',        Icon: User },
                     ].map((link) => (
                       <Link
                         key={link.label}
                         to={link.href}
                         className="flex items-center gap-3 px-3 py-2.5 bg-sf-mid hover:bg-[#222226] transition-colors group"
                       >
-                        <span className="text-[15px]">{link.emoji}</span>
+                        <link.Icon size={16} className="text-sf-orange" />
                         <span className="text-[12px] font-semibold tracking-[0.08em] uppercase text-sf-muted group-hover:text-sf-text transition-colors flex-1">
                           {link.label}
                         </span>
@@ -334,7 +333,7 @@ export default function AccountPage() {
                       Current Plan
                     </p>
                     <div className="flex items-center gap-4 mb-8">
-                      <span className="text-[48px]">{tierBadges[membership.tier] ?? '🔥'}</span>
+                      <Flame size={48} className={tierColors[membership.tier] ?? 'text-sf-orange'} />
                       <div>
                         <h3 className={`font-condensed font-black text-[32px] uppercase ${tierColors[membership.tier] ?? 'text-sf-orange'}`}>
                           {membership.plan_name}
@@ -368,7 +367,7 @@ export default function AccountPage() {
                   </div>
                 ) : (
                   <div className="bg-sf-surface p-10 text-center">
-                    <div className="text-[56px] mb-4">🔥</div>
+                    <Flame size={56} className="mx-auto mb-4 text-sf-orange" />
                     <h3 className="font-condensed font-black text-[28px] uppercase text-sf-text mb-3">
                       No Active Membership
                     </h3>
@@ -391,7 +390,7 @@ export default function AccountPage() {
               <div>
                 {favourites.length === 0 ? (
                   <div className="text-center py-16">
-                    <div className="text-[56px] mb-4">⭐</div>
+                    <Star size={56} className="mx-auto mb-4 text-sf-orange" />
                     <h3 className="font-condensed font-black text-[24px] uppercase text-sf-text mb-3">
                       No Favourite Players Yet
                     </h3>

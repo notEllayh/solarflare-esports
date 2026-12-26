@@ -108,7 +108,7 @@ export default function MatchTrackerPage() {
                     )}
                   </div>
                   <span className={`text-[10px] font-bold tracking-widest uppercase px-2 py-1 ${statusColors[match.status] ?? ''}`}>
-                    {match.status === 'live' ? '🔴 LIVE' : match.status}
+                    {match.status === 'live' ? 'LIVE' : match.status}
                   </span>
                 </div>
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { countryLabel } from '../lib/country'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import SEO from '../components/SEO'
@@ -124,7 +125,7 @@ export default function RosterPage() {
                 <div className="p-5">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-[12px] text-sf-muted">{player.real_name}</span>
-                    <span className="text-[20px]">{player.country}</span>
+                    <span className="text-[20px]">{countryLabel(player.country)}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-[10px] font-bold tracking-widest uppercase bg-sf-mid text-sf-muted px-2 py-1">

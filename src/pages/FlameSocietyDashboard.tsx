@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { Shirt } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/useAuth'
 import { api } from '../lib/api'
@@ -34,36 +35,36 @@ interface PointsData {
 
 // ── Static Data ──────────────────────────────────────────
 const CONTENT_FEED = [
-  { id: 1, title: 'Behind the Scenes — Free Fire Training Camp',   thumb: '🎬', duration: '8:24',       tag: 'Exclusive'    },
-  { id: 2, title: 'Player Spotlight — Tennyson Chess Masterclass', thumb: '♟️', duration: '12:10',      tag: 'Exclusive'    },
-  { id: 3, title: 'Match Highlights — FFWS Africa Qualifiers',     thumb: '🎮', duration: '3:45',       tag: 'New'          },
-  { id: 4, title: 'How Solar Flare Dominates the Meta',            thumb: '🔥', duration: '5 min read', tag: 'Deep Dive'    },
-  { id: 5, title: 'Exclusive Q&A with Coach Drex',                 thumb: '🎤', duration: '22:30',      tag: 'Members Only' },
-  { id: 6, title: 'Bloopers & Team Moments — January Edition',     thumb: '😂', duration: '6:15',       tag: 'Fun'          },
+  { id: 1, title: 'Behind the Scenes — Free Fire Training Camp',   thumb: '', duration: '8:24',       tag: 'Exclusive'    },
+  { id: 2, title: 'Player Spotlight — Tennyson Chess Masterclass', thumb: '', duration: '12:10',      tag: 'Exclusive'    },
+  { id: 3, title: 'Match Highlights — FFWS Africa Qualifiers',     thumb: '', duration: '3:45',       tag: 'New'          },
+  { id: 4, title: 'How Solar Flare Dominates the Meta',            thumb: '', duration: '5 min read', tag: 'Deep Dive'    },
+  { id: 5, title: 'Exclusive Q&A with Coach Drex',                 thumb: '', duration: '22:30',      tag: 'Members Only' },
+  { id: 6, title: 'Bloopers & Team Moments — January Edition',     thumb: '', duration: '6:15',       tag: 'Fun'          },
 ]
 
 const EVENTS = [
-  { id: 1, title: 'Private FIFA Tournament',      date: 'Sunday, May 11',   time: '6:00 PM WAT', tag: 'Members Only', emoji: '🏆' },
-  { id: 2, title: 'Free Fire Community Scrim',    date: 'Saturday, May 17', time: '4:00 PM WAT', tag: 'Members Only', emoji: '🎮' },
-  { id: 3, title: 'Chess Workshop with Tennyson', date: 'Friday, May 23',   time: '7:00 PM WAT', tag: 'Exclusive',    emoji: '♟️' },
+  { id: 1, title: 'Private FIFA Tournament',      date: 'Sunday, May 11',   time: '6:00 PM WAT', tag: 'Members Only', emoji: '' },
+  { id: 2, title: 'Free Fire Community Scrim',    date: 'Saturday, May 17', time: '4:00 PM WAT', tag: 'Members Only', emoji: '' },
+  { id: 3, title: 'Chess Workshop with Tennyson', date: 'Friday, May 23',   time: '7:00 PM WAT', tag: 'Exclusive',    emoji: '' },
 ]
 
 const BENEFITS = [
-  { emoji: '👕', title: 'Early Merch Access',  desc: 'Shop new drops 48hrs before the public'   },
-  { emoji: '💬', title: 'Private Community',   desc: 'Members-only Discord channels and chat'   },
-  { emoji: '🎥', title: 'Exclusive Content',   desc: 'Behind the scenes, player vlogs and more' },
-  { emoji: '🎁', title: 'Monthly Giveaways',   desc: 'Win jerseys, gear and signed merchandise' },
-  { emoji: '🏆', title: 'Tournament Access',   desc: 'Enter private members-only tournaments'   },
-  { emoji: '⚡', title: 'Priority Support',    desc: 'Fast-track responses from the SF team'    },
+  { emoji: '', title: 'Early Merch Access',  desc: 'Shop new drops 48hrs before the public'   },
+  { emoji: '', title: 'Private Community',   desc: 'Members-only Discord channels and chat'   },
+  { emoji: '', title: 'Exclusive Content',   desc: 'Behind the scenes, player vlogs and more' },
+  { emoji: '', title: 'Monthly Giveaways',   desc: 'Win jerseys, gear and signed merchandise' },
+  { emoji: '', title: 'Tournament Access',   desc: 'Enter private members-only tournaments'   },
+  { emoji: '', title: 'Priority Support',    desc: 'Fast-track responses from the SF team'    },
 ]
 
 const HOW_TO_EARN = [
-  { emoji: '👋', action: 'Join Flame Society',        points: 500  },
-  { emoji: '🎥', action: 'Watch exclusive content',   points: 50   },
-  { emoji: '🛍️', action: 'Buy merch from the store', points: 200  },
-  { emoji: '👥', action: 'Invite a friend',           points: 300  },
-  { emoji: '💬', action: 'Engage in community',       points: 25   },
-  { emoji: '🏆', action: 'Win a tournament',          points: 1000 },
+  { emoji: '', action: 'Join Flame Society',        points: 500  },
+  { emoji: '', action: 'Watch exclusive content',   points: 50   },
+  { emoji: '', action: 'Buy merch from the store', points: 200  },
+  { emoji: '', action: 'Invite a friend',           points: 300  },
+  { emoji: '', action: 'Engage in community',       points: 25   },
+  { emoji: '', action: 'Win a tournament',          points: 1000 },
 ]
 
 // ── Countdown ────────────────────────────────────────────
@@ -345,7 +346,7 @@ const handleWatchContent = async (contentId: number) => {
               <div>
                 <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-sf-orange mb-3">Welcome back</p>
                 <h1 className="font-condensed font-black uppercase leading-none text-white mb-4" style={{ fontSize: 'clamp(40px, 7vw, 80px)' }}>
-                  {name} 🔥
+                  {name}
                 </h1>
 
                 <div className="flex flex-wrap gap-2 mb-8">
@@ -385,7 +386,7 @@ const handleWatchContent = async (contentId: number) => {
                   className="w-32 h-32 flex items-center justify-center text-[56px]"
                   style={{ background: `linear-gradient(135deg, ${tierColor}22, ${tierColor}44)`, border: `2px solid ${tierColor}` }}
                 >
-                  {membership?.tier === 'solar' ? '☀️' : membership?.tier === 'flare' ? '⚡' : '🔥'}
+                  {membership?.tier === 'solar' ? 'Solar' : membership?.tier === 'flare' ? 'Flare' : 'Spark'}
                 </div>
                 <p className="font-condensed font-black text-[14px] uppercase tracking-widest" style={{ color: tierColor }}>
                   {tierLabel}
@@ -403,10 +404,10 @@ const handleWatchContent = async (contentId: number) => {
             <h2 className="font-condensed font-black text-[36px] uppercase text-white leading-none mb-8">What's Next</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
               {[
-                { emoji: '🎥', label: 'Watch Exclusive Content', href: '#content',           external: false },
-                { emoji: '💬', label: 'Join Community',          href: 'https://discord.com', external: true  },
-                { emoji: '🛍️', label: 'View Upcoming Drop',     href: '#drops',              external: false },
-                { emoji: '🎮', label: 'Enter Tournament',        href: '#events',             external: false },
+                { emoji: '', label: 'Watch Exclusive Content', href: '#content',           external: false },
+                { emoji: '', label: 'Join Community',          href: 'https://discord.com', external: true  },
+                { emoji: '', label: 'View Upcoming Drop',     href: '#drops',              external: false },
+                { emoji: '', label: 'Enter Tournament',        href: '#events',             external: false },
               ].map((action) =>
                 action.external ? (
                   <a key={action.label} href={action.href} target="_blank" rel="noopener noreferrer"
@@ -512,7 +513,7 @@ const handleWatchContent = async (contentId: number) => {
                             rank === 2 ? 'text-[#aaaaaa]' :
                             rank === 3 ? 'text-[#cd7f32]' : 'text-[#555555]'
                           }`}>
-                            {rank === 1 ? '👑' : `#${rank}`}
+                            {`#${rank}`}
                           </span>
                           <span className={`flex-1 text-[13px] font-bold ${isMe ? 'text-sf-orange' : 'text-white'}`}>
                             {isMe ? `${name} (You)` : `Member #${rank}`}
@@ -531,7 +532,7 @@ const handleWatchContent = async (contentId: number) => {
                     ].map((entry) => (
                       <div key={entry.rank} className={`flex items-center gap-4 px-4 py-3 border ${entry.rank === 1 ? 'border-sf-orange bg-[#FF6A00]/5' : 'border-[#2a2a2e] bg-[#242428]'}`}>
                         <span className={`font-condensed font-black text-[20px] w-8 text-center ${entry.rank === 1 ? 'text-sf-orange' : entry.rank === 2 ? 'text-[#aaaaaa]' : 'text-[#cd7f32]'}`}>
-                          {entry.rank === 1 ? '👑' : `#${entry.rank}`}
+                          {`#${entry.rank}`}
                         </span>
                         <span className="flex-1 text-[13px] font-bold text-white">{entry.label}</span>
                         <span className="text-[12px] font-black text-sf-orange">{entry.points.toLocaleString()} pts</span>
@@ -651,7 +652,7 @@ const handleWatchContent = async (contentId: number) => {
                   <Countdown targetDate="2026-05-20T18:00:00" />
                 </div>
                 <div className="flex flex-col gap-3 shrink-0">
-                  <div className="text-[80px] text-center">👕</div>
+                  <Shirt size={80} className="mx-auto text-sf-muted" />
                   <button className="px-8 py-4 bg-sf-orange text-white text-[12px] font-bold tracking-[0.14em] uppercase hover:bg-orange-500 transition-colors">
                     Notify Me →
                   </button>

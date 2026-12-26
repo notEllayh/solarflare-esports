@@ -1,89 +1,87 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { divisions, type Division } from '../data/siteData'
-import { api } from '../lib/api'
-import SEO from '../components/SEO'
-import PageHero from '../components/PageHero'
-import LazyImage from '../components/LazyImage'
+import { useState, useEffect } from "react";
+import { countryLabel } from "../lib/country";
+import { Link } from "react-router-dom";
+import { Gamepad2 } from "lucide-react";
+import { divisions, type Division } from "../data/siteData";
+import { api } from "../lib/api";
+import SEO from "../components/SEO";
+import PageHero from "../components/PageHero";
+import LazyImage from "../components/LazyImage";
 
 interface Player {
-  id:        string
-  alias:     string
-  real_name: string
-  role:      string
-  division:  string
-  country:   string
-  age:       number
-  image:     string
+  id: string;
+  alias: string;
+  real_name: string;
+  role: string;
+  division: string;
+  country: string;
+  age: number;
+  image: string;
 }
 
-// ── Division Card ─────────────────────────────────────────
+// ── Division Card (click to filter) ───────────────────────
 function DivisionCard({
   division,
   active,
   onClick,
 }: {
-  division: Division
-  active:   boolean
-  onClick:  () => void
+  division: Division;
+  active: boolean;
+  onClick: () => void;
 }) {
-  const [hovered, setHovered] = useState(false)
+  const [hovered, setHovered] = useState(false);
 
   return (
     <button
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative block overflow-hidden bg-sf-surface w-full text-left"
+      className="relative flex flex-col justify-between p-5 md:p-6 w-full text-left min-h-44 transition-colors duration-200"
       style={{
-        aspectRatio: '4/3',
-        outline: active ? '2px solid #FF6A00' : 'none',
+        backgroundColor: active ? "#FF6A00" : hovered ? "#222226" : "#1a1a1d",
+        borderLeft: active
+          ? "5px solid #FFB800"
+          : hovered
+            ? "5px solid #FF6A00"
+            : "5px solid #2a2a2e",
       }}
     >
-      {/* Background emoji */}
-      <div
-        className="absolute inset-0 flex items-center justify-center text-[80px] pointer-events-none select-none transition-all duration-500"
-        style={{
-          opacity: hovered || active ? 0.14 : 0.07,
-          transform: hovered || active ? 'scale(1.1)' : 'scale(1)',
-        }}
-      >
-        {division.emoji}
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-[40px] md:text-[48px] leading-none select-none">
+          <Gamepad2 size="1em" strokeWidth={1.75} color={active ? "#0e0e10" : "#FF6A00"} />
+        </span>
+        {active && (
+          <span
+            className="w-7 h-7 flex items-center justify-center text-[13px] font-black"
+            style={{ backgroundColor: "#0e0e10", color: "#FFB800" }}
+          >
+            ✓
+          </span>
+        )}
       </div>
 
-      {/* Left accent bar */}
-      <div
-        className="absolute top-0 left-0 w-0.75 transition-all duration-300 ease-out"
-        style={{
-          height: hovered || active ? '100%' : '0%',
-          background: 'linear-gradient(to bottom, #FF6A00, #FFB800)',
-        }}
-      />
-
-      {/* Active indicator */}
-      {active && (
-        <div className="absolute top-3 right-3 w-7 h-7 bg-sf-orange flex items-center justify-center text-white text-[12px] font-black">
-          ✓
-        </div>
-      )}
-
-      {/* Content */}
-      <div
-        className="absolute inset-0 flex flex-col justify-end p-5 md:p-7"
-        style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%)' }}
-      >
-        <span className="text-[9px] md:text-[10px] font-bold tracking-widest uppercase text-sf-orange mb-1 truncate block">
+      <div className="mt-6">
+        <span
+          className="text-[11px] font-black tracking-[0.14em] uppercase block mb-1 truncate"
+          style={{ color: active ? "#0e0e10" : "#FF6A00" }}
+        >
           {division.category}
         </span>
-        <h3 className="font-condensed font-black text-[20px] md:text-[26px] uppercase leading-none text-sf-text truncate">
+        <h3
+          className="font-condensed font-black text-[24px] md:text-[28px] uppercase leading-none truncate"
+          style={{ color: active ? "#0e0e10" : "#FFFFFF" }}
+        >
           {division.game}
         </h3>
-        <p className="text-sf-muted text-[11px] truncate mt-1.5">
+        <p
+          className="text-[13px] mt-1.5 truncate"
+          style={{ color: active ? "#0e0e10" : "#aaaaaa" }}
+        >
           {division.playerCount} Players
         </p>
       </div>
     </button>
-  )
+  );
 }
 
 // ── Player Card ───────────────────────────────────────────
@@ -91,9 +89,13 @@ function PlayerCard({ player }: { player: Player }) {
   return (
     <Link
       to={`/roster/${player.id}`}
-      className="block bg-sf-surface group hover:bg-[#222226] transition-colors duration-200"
+      className="relative block group transition-colors duration-200 hover:bg-[#222226]"
+      style={{ backgroundColor: "#1a1a1d", borderBottom: "4px solid #2a2a2e" }}
     >
-      <div className="relative h-64 bg-sf-mid overflow-hidden">
+      <div
+        className="relative h-72 overflow-hidden"
+        style={{ backgroundColor: "#2a2a2e" }}
+      >
         {player.image ? (
           <LazyImage
             src={player.image}
@@ -103,81 +105,102 @@ function PlayerCard({ player }: { player: Player }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <span className="font-condensed font-black text-[80px] uppercase text-sf-border">
+            <span
+              className="font-condensed font-black text-[96px] uppercase select-none"
+              style={{ color: "#3a3a3f" }}
+            >
               {player.alias.charAt(0)}
             </span>
           </div>
         )}
+
+        {/* Country chip */}
         <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(to top, #1C1C1F 0%, transparent 60%)' }}
-        />
-        <div className="absolute bottom-0 left-0 right-0 p-5">
-          <p className="text-[10px] font-bold tracking-[0.15em] uppercase text-sf-orange mb-1">
-            {player.role}
-          </p>
-          <h3 className="font-condensed font-black text-[26px] uppercase text-sf-text leading-none truncate">
-            {player.alias}
-          </h3>
+          className="absolute top-3 right-3 px-2 py-1 text-[16px] leading-none"
+          style={{ backgroundColor: "#0e0e10" }}
+        >
+          {countryLabel(player.country)}
         </div>
       </div>
 
       <div className="p-5">
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-[12px] text-sf-muted">{player.real_name}</span>
-          <span className="text-[20px]">{player.country}</span>
-        </div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[10px] font-bold tracking-widest uppercase bg-sf-mid text-sf-muted px-2 py-1">
+        <h3 className="font-condensed font-black text-[28px] uppercase text-white leading-none truncate">
+          {player.alias}
+        </h3>
+        <p
+          className="text-[12px] font-black tracking-[0.12em] uppercase mt-2"
+          style={{ color: "#FF6A00" }}
+        >
+          {player.role}
+        </p>
+        <p className="text-[14px] mt-1" style={{ color: "#aaaaaa" }}>
+          {player.real_name}
+        </p>
+
+        <div className="flex items-center gap-2 flex-wrap mt-4">
+          <span
+            className="text-[11px] font-black tracking-widest uppercase px-2.5 py-1 text-white"
+            style={{ backgroundColor: "#2a2a2e" }}
+          >
             {player.division}
           </span>
           {player.age > 0 && (
-            <span className="text-[10px] font-bold tracking-widest uppercase bg-sf-mid text-sf-muted px-2 py-1">
+            <span
+              className="text-[11px] font-black tracking-widest uppercase px-2.5 py-1 text-white"
+              style={{ backgroundColor: "#2a2a2e" }}
+            >
               Age {player.age}
             </span>
           )}
         </div>
       </div>
+
+      <div
+        className="absolute bottom-0 left-0 right-0 h-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+        style={{ backgroundColor: "#FF6A00" }}
+      />
     </Link>
-  )
+  );
 }
 
 // ── Main Page ─────────────────────────────────────────────
 export default function TeamsPage() {
-  const [players,       setPlayers]       = useState<Player[]>([])
-  const [loading,       setLoading]       = useState(true)
-  const [activeFilter,  setActiveFilter]  = useState('All')
+  const [players, setPlayers] = useState<Player[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [activeFilter, setActiveFilter] = useState("All");
 
   useEffect(() => {
     const fetchPlayers = async () => {
       try {
-        const res = await api.get<{ data: Player[] }>('/api/players')
-        setPlayers(res.data ?? [])
+        const res = await api.get<{ data: Player[] }>("/api/players");
+        setPlayers(res.data ?? []);
       } catch {
-        console.error('Failed to fetch players')
+        console.error("Failed to fetch players");
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
-    fetchPlayers()
-  }, [])
+    };
+    fetchPlayers();
+  }, []);
 
-  const filtered = activeFilter === 'All'
-    ? players
-    : players.filter((p) => p.division === activeFilter)
+  const filtered =
+    activeFilter === "All"
+      ? players
+      : players.filter((p) => p.division === activeFilter);
 
   const handleDivisionClick = (divisionGame: string) => {
-    // Toggle — clicking active division resets to All
-    setActiveFilter((prev) => prev === divisionGame ? 'All' : divisionGame)
+    // Toggle — clicking the active division resets to All
+    setActiveFilter((prev) => (prev === divisionGame ? "All" : divisionGame));
 
-    // Scroll to roster
     setTimeout(() => {
-      document.getElementById('roster-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 100)
-  }
+      document
+        .getElementById("roster-section")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
+  };
 
   return (
-    <div className="bg-sf-darker">
+    <div style={{ backgroundColor: "#0e0e10" }}>
       <SEO
         url="/teams"
         title="Teams & Roster"
@@ -187,27 +210,30 @@ export default function TeamsPage() {
       <PageHero
         eyebrow="Our Divisions"
         title="Teams & Roster"
-        subtitle="Every Solar Flare squad and every player — one org built to win."
+        subtitle="Every Solar Flare squad and every player, one org built to win."
       />
 
       {/* ── DIVISIONS ── */}
       <section className="max-w-275 mx-auto px-6 md:px-12 pt-16 pb-8">
         <div className="mb-8">
-          <p className="text-[11px] font-bold tracking-[0.15em] uppercase mb-3">
+          <p
+            className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
+            style={{ color: "#FF6A00" }}
+          >
             Our Divisions
           </p>
           <h2
-            className="font-condensed font-black uppercase leading-none"
-            style={{ fontSize: 'clamp(32px, 5vw, 52px)' }}
+            className="font-condensed font-black uppercase leading-none text-white"
+            style={{ fontSize: "clamp(36px, 5vw, 60px)" }}
           >
             Where We Compete
           </h2>
-          <p className="text-sf-muted text-[14px] mt-3">
+          <p className="text-[15px] mt-3" style={{ color: "#aaaaaa" }}>
             Click a division to filter the roster below.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-0.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
           {divisions.map((d) => (
             <DivisionCard
               key={d.id}
@@ -224,25 +250,27 @@ export default function TeamsPage() {
         id="roster-section"
         className="max-w-275 mx-auto px-6 md:px-12 py-16"
       >
-        {/* Header */}
         <div className="flex items-end justify-between mb-8 flex-wrap gap-4">
           <div>
-            <p className="text-[11px] font-bold tracking-[0.15em] uppercase text-sf-orange mb-3">
-              {activeFilter === 'All' ? 'All Divisions' : activeFilter}
+            <p
+              className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
+              style={{ color: "#FF6A00" }}
+            >
+              {activeFilter === "All" ? "All Divisions" : activeFilter}
             </p>
             <h2
-              className="font-condensed font-black uppercase leading-none"
-              style={{ fontSize: 'clamp(32px, 5vw, 52px)' }}
+              className="font-condensed font-black uppercase leading-none text-white"
+              style={{ fontSize: "clamp(36px, 5vw, 60px)" }}
             >
-              {activeFilter === 'All' ? 'Full Roster' : `${activeFilter} Squad`}
+              {activeFilter === "All" ? "Full Roster" : `${activeFilter} Squad`}
             </h2>
           </div>
 
-          {/* Reset filter */}
-          {activeFilter !== 'All' && (
+          {activeFilter !== "All" && (
             <button
-              onClick={() => setActiveFilter('All')}
-              className="px-5 py-2.5 border border-sf-border text-sf-muted text-[11px] font-bold tracking-widests uppercase hover:border-sf-orange hover:text-sf-orange transition-colors"
+              onClick={() => setActiveFilter("All")}
+              className="px-6 py-2.5 font-condensed font-black text-[15px] tracking-widest uppercase text-white hover:bg-white hover:text-black transition-colors duration-200"
+              style={{ border: "2px solid #FFFFFF" }}
             >
               ← All Players
             </button>
@@ -250,21 +278,29 @@ export default function TeamsPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-20 gap-3 text-sf-muted">
-            <span className="w-6 h-6 border-2 border-sf-muted/30 border-t-sf-orange rounded-full animate-spin block" />
+          <div
+            className="flex items-center justify-center py-20 gap-3"
+            style={{ color: "#aaaaaa" }}
+          >
+            <span
+              className="w-6 h-6 rounded-full animate-spin block"
+              style={{ border: "2px solid #2a2a2e", borderTopColor: "#FF6A00" }}
+            />
             Loading roster...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 text-sf-muted">
-            <p className="text-[18px] mb-2">No players in this division yet</p>
-            <p className="text-[14px]">Check back soon.</p>
+          <div className="text-center py-20" style={{ color: "#aaaaaa" }}>
+            <p className="font-condensed font-black text-[28px] uppercase text-white mb-2">
+              No players in this division yet
+            </p>
+            <p className="text-[15px]">Check back soon.</p>
           </div>
         ) : (
           <>
-            <p className="text-sf-muted text-[13px] mb-6">
-              {filtered.length} player{filtered.length !== 1 ? 's' : ''}
+            <p className="text-[14px] mb-6" style={{ color: "#aaaaaa" }}>
+              {filtered.length} player{filtered.length !== 1 ? "s" : ""}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {filtered.map((player) => (
                 <PlayerCard key={player.id} player={player} />
               ))}
@@ -273,5 +309,5 @@ export default function TeamsPage() {
         )}
       </section>
     </div>
-  )
-} 
+  );
+}

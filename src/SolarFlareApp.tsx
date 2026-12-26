@@ -6,16 +6,17 @@ import LoginPage          from './pages/LoginPage'
 import SignupPage         from './pages/SignupPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import AccountPage from './pages/AccountPage'
-import CreatorsPage        from './pages/CreatorsPage'
-import CreatorProfilePage  from './pages/CreatorProfilePage'
-import MembershipVerifyPage from './pages/MembershipVerifyPage'
-import FlameSocietyDashboard from './pages/FlameSocietyDashboard' 
+// HIDDEN FOR NOW — uncomment these (and the routes below) to bring the pages back
+// import CreatorsPage        from './pages/CreatorsPage'
+// import CreatorProfilePage  from './pages/CreatorProfilePage'
+// import MembershipVerifyPage from './pages/MembershipVerifyPage'
+// import FlameSocietyDashboard from './pages/FlameSocietyDashboard'
 import ScrollToTopOnNavigate from './components/ScrollToTopOnNavigate'
 import Footer from './components/Footer'
 import CookieBanner from './components/CookieBanner'
 import ScrollToTop from './components/ScrollToTop'
 import SplashScreen from './components/SplashScreen'
-import PageTransition from './components/PageTransition' 
+import PageTransition from './components/PageTransition'
 
 // Lazy loaded pages — each becomes its own chunk
 const HomePage          = lazy(() => import('./pages/HomePage'))
@@ -26,16 +27,16 @@ const NewsPage          = lazy(() => import('./pages/NewsPage'))
 const NewsArticlePage   = lazy(() => import('./pages/NewsArticlePage'))
 const PartnersPage      = lazy(() => import('./pages/PartnersPage'))
 const ShopPage          = lazy(() => import('./pages/ShopPage'))
-const CareersPage       = lazy(() => import('./pages/CareersPage'))
+// const CareersPage       = lazy(() => import('./pages/CareersPage'))
 const ContactPage       = lazy(() => import('./pages/ContactPage'))
-const FlameSocietyPage  = lazy(() => import('./pages/FlameSocietyPage'))
+// const FlameSocietyPage  = lazy(() => import('./pages/FlameSocietyPage'))
 const AboutPage         = lazy(() => import('./pages/AboutPage'))
 const GalleryPage       = lazy(() => import('./pages/GalleryPage'))
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
 const TermsPage         = lazy(() => import('./pages/TermsPage'))
 const CookiePolicyPage  = lazy(() => import('./pages/CookiePolicyPage'))
 const AccessibilityPage = lazy(() => import('./pages/AccessibilityPage'))
-const MatchTrackerPage  = lazy(() => import('./pages/MatchTrackerPage'))
+// const MatchTrackerPage  = lazy(() => import('./pages/MatchTrackerPage'))
 const NotFoundPage      = lazy(() => import('./pages/NotFoundPage'))
 
 // Page loading fallback
@@ -69,33 +70,37 @@ function AnimatedRoutes() {
   return (
     <AnimatePresence mode="wait" initial={false}>
       <Routes location={location} key={location.pathname}>
-        <Route path="/"              element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/"                element={<PageTransition><HomePage /></PageTransition>} />
         <Route path="/login"           element={<PageTransition><LoginPage /></PageTransition>} />
         <Route path="/signup"          element={<PageTransition><SignupPage /></PageTransition>} />
         <Route path="/forgot-password" element={<PageTransition><ForgotPasswordPage /></PageTransition>} />
-        <Route path="/teams"         element={<PageTransition><TeamsPage /></PageTransition>} />
-        <Route path="/teams/:id"     element={<PageTransition><TeamDetailPage /></PageTransition>} />
-        <Route path="/roster/:id"    element={<PageTransition><PlayerProfilePage /></PageTransition>} />
-        <Route path="/news"          element={<PageTransition><NewsPage /></PageTransition>} />
-        <Route path="/news/:id" element={<PageTransition><NewsArticlePage /></PageTransition>} /> 
-        <Route path="/partners"      element={<PageTransition><PartnersPage /></PageTransition>} />
-        <Route path="/shop"          element={<PageTransition><ShopPage /></PageTransition>} />
-        <Route path="/careers"       element={<PageTransition><CareersPage /></PageTransition>} />
-        <Route path="/contact"       element={<PageTransition><ContactPage /></PageTransition>} />
-        <Route path="/creators"     element={<PageTransition><CreatorsPage /></PageTransition>} />
-        <Route path="/creators/:id" element={<PageTransition><CreatorProfilePage /></PageTransition>} />
-        <Route path="/account" element={<PageTransition><AccountPage /></PageTransition>} /> 
-        <Route path="/flame-society" element={<PageTransition><FlameSocietyPage /></PageTransition>} />
-        <Route path="/membership/verify" element={<PageTransition><MembershipVerifyPage /></PageTransition>} />
+        <Route path="/teams"           element={<PageTransition><TeamsPage /></PageTransition>} />
+        <Route path="/teams/:id"       element={<PageTransition><TeamDetailPage /></PageTransition>} />
+        <Route path="/roster/:id"      element={<PageTransition><PlayerProfilePage /></PageTransition>} />
+        <Route path="/news"            element={<PageTransition><NewsPage /></PageTransition>} />
+        <Route path="/news/:id"        element={<PageTransition><NewsArticlePage /></PageTransition>} />
+        <Route path="/partners"        element={<PageTransition><PartnersPage /></PageTransition>} />
+        <Route path="/shop"            element={<PageTransition><ShopPage /></PageTransition>} />
+        <Route path="/contact"         element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="/account"         element={<PageTransition><AccountPage /></PageTransition>} />
+        <Route path="/about"           element={<PageTransition><AboutPage /></PageTransition>} />
+        <Route path="/gallery"         element={<PageTransition><GalleryPage /></PageTransition>} />
+        <Route path="/privacy"         element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
+        <Route path="/terms"           element={<PageTransition><TermsPage /></PageTransition>} />
+        <Route path="/cookies"         element={<PageTransition><CookiePolicyPage /></PageTransition>} />
+        <Route path="/accessibility"   element={<PageTransition><AccessibilityPage /></PageTransition>} />
+
+        {/* HIDDEN FOR NOW — uncomment to bring back
+        <Route path="/careers"                 element={<PageTransition><CareersPage /></PageTransition>} />
+        <Route path="/creators"                element={<PageTransition><CreatorsPage /></PageTransition>} />
+        <Route path="/creators/:id"            element={<PageTransition><CreatorProfilePage /></PageTransition>} />
+        <Route path="/flame-society"           element={<PageTransition><FlameSocietyPage /></PageTransition>} />
+        <Route path="/membership/verify"       element={<PageTransition><MembershipVerifyPage /></PageTransition>} />
         <Route path="/flame-society/dashboard" element={<PageTransition><FlameSocietyDashboard /></PageTransition>} />
-        <Route path="/about"         element={<PageTransition><AboutPage /></PageTransition>} />
-        <Route path="/gallery"       element={<PageTransition><GalleryPage /></PageTransition>} />
-        <Route path="/privacy"       element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
-        <Route path="/terms"         element={<PageTransition><TermsPage /></PageTransition>} />
-        <Route path="/cookies"       element={<PageTransition><CookiePolicyPage /></PageTransition>} />
-        <Route path="/accessibility" element={<PageTransition><AccessibilityPage /></PageTransition>} />
-        <Route path="/matches"       element={<PageTransition><MatchTrackerPage /></PageTransition>} />
-        <Route path="*"              element={<PageTransition><NotFoundPage /></PageTransition>} />
+        <Route path="/matches"                 element={<PageTransition><MatchTrackerPage /></PageTransition>} />
+        */}
+
+        <Route path="*"                element={<PageTransition><NotFoundPage /></PageTransition>} />
       </Routes>
     </AnimatePresence>
   )

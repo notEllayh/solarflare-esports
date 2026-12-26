@@ -1,47 +1,55 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { api } from '../lib/api'
-import SEO from '../components/SEO'
-import PageHero from '../components/PageHero'
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { api } from "../lib/api";
+import SEO from "../components/SEO";
+import PageHero from "../components/PageHero";
 
 interface NewsArticle {
-  id:        string
-  tag:       string
-  date:      string
-  headline:  string
-  excerpt:   string
-  author:    string
-  read_time: string
-  division:  string
-  featured:  boolean
+  id: string;
+  tag: string;
+  date: string;
+  headline: string;
+  excerpt: string;
+  author: string;
+  read_time: string;
+  division: string;
+  featured: boolean;
 }
 
 export default function NewsPage() {
-  const [articles, setArticles] = useState<NewsArticle[]>([])
-  const [loading,  setLoading]  = useState(true)
-  const [filter,   setFilter]   = useState('All')
+  const [articles, setArticles] = useState<NewsArticle[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [filter, setFilter] = useState("All");
 
   useEffect(() => {
     const fetchNews = async () => {
       try {
-        const res = await api.get<{ data: NewsArticle[] }>('/api/news')
-        setArticles(res.data ?? [])
-      } catch {
-        console.error('Failed to fetch news')
+        const res = await api.get<{ data: NewsArticle[] }>("/api/news");
+        setArticles(res.data ?? []);
+      } catch (err) {
+        console.error("Failed to fetch news", err);
+        setError(
+          err instanceof Error ? err.message : "Could not reach the server",
+        );
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
-    fetchNews()
-  }, [])
+    };
+    fetchNews();
+  }, []);
 
-  const divisions = ['All', ...Array.from(new Set(articles.map((a) => a.division).filter(Boolean)))]
-  const filtered  = filter === 'All' ? articles : articles.filter((a) => a.division === filter)
-  const featured  = filtered.find((a) => a.featured)
-  const rest      = filtered.filter((a) => !a.featured)
+  const divisions = [
+    "All",
+    ...Array.from(new Set(articles.map((a) => a.division).filter(Boolean))),
+  ];
+  const filtered =
+    filter === "All" ? articles : articles.filter((a) => a.division === filter);
+  const featured = filtered.find((a) => a.featured);
+  const rest = filtered.filter((a) => !a.featured);
 
   return (
-    <div className="bg-sf-darker">
+    <div style={{ backgroundColor: "#0e0e10" }}>
       <SEO
         url="/news"
         title="News"
@@ -55,33 +63,66 @@ export default function NewsPage() {
       />
 
       <section className="max-w-275 mx-auto px-6 md:px-12 py-16">
-
         {/* Filter tabs */}
-        <div className="flex gap-2 flex-wrap mb-10">
-          {divisions.map((d) => (
-            <button
-              key={d}
-              onClick={() => setFilter(d)}
-              className={`px-4 py-2 text-[11px] font-bold tracking-widest uppercase transition-all duration-200 ${
-                filter === d
-                  ? 'bg-sf-orange text-white'
-                  : 'bg-sf-surface text-sf-muted hover:text-sf-text'
-              }`}
-            >
-              {d}
-            </button>
-          ))}
-        </div>
+        {articles.length > 0 && (
+          <div className="flex gap-2 flex-wrap mb-10">
+            {divisions.map((d) => {
+              const on = filter === d;
+              return (
+                <button
+                  key={d}
+                  onClick={() => setFilter(d)}
+                  className="px-5 py-2.5 font-condensed font-black text-[15px] tracking-widest uppercase transition-colors duration-200"
+                  style={{
+                    backgroundColor: on ? "#FF6A00" : "#1a1a1d",
+                    color: on ? "#0e0e10" : "#FFFFFF",
+                    border: on ? "2px solid #FF6A00" : "2px solid #3a3a3f",
+                  }}
+                >
+                  {d}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {loading ? (
-          <div className="flex items-center justify-center py-20 gap-3 text-sf-muted">
-            <span className="w-6 h-6 border-2 border-sf-muted/30 border-t-sf-orange rounded-full animate-spin block" />
+          <div
+            className="flex items-center justify-center py-20 gap-3"
+            style={{ color: "#aaaaaa" }}
+          >
+            <span
+              className="w-6 h-6 rounded-full animate-spin block"
+              style={{ border: "2px solid #2a2a2e", borderTopColor: "#FF6A00" }}
+            />
             Loading news...
           </div>
+        ) : error ? (
+          <div
+            className="p-8 text-center"
+            style={{
+              backgroundColor: "#1a1a1d",
+              borderTop: "4px solid #ff6b6b",
+            }}
+          >
+            <p className="font-condensed font-black text-[28px] uppercase text-white mb-2">
+              Couldn't load the news
+            </p>
+            <p className="text-[15px] mb-1" style={{ color: "#aaaaaa" }}>
+              The news server didn't respond. Please try again in a moment.
+            </p>
+            <p className="text-[12px]" style={{ color: "#777777" }}>
+              ({error})
+            </p>
+          </div>
         ) : articles.length === 0 ? (
-          <div className="text-center py-20 text-sf-muted">
-            <p className="text-[18px] mb-2">No articles yet</p>
-            <p className="text-[14px]">Check back soon for updates.</p>
+          <div className="text-center py-20">
+            <p className="font-condensed font-black text-[32px] uppercase text-white mb-2">
+              No articles yet
+            </p>
+            <p className="text-[15px]" style={{ color: "#aaaaaa" }}>
+              Check back soon for updates.
+            </p>
           </div>
         ) : (
           <>
@@ -89,26 +130,42 @@ export default function NewsPage() {
             {featured && (
               <Link
                 to={`/news/${featured.id}`}
-                className="block bg-sf-surface mb-4 group hover:bg-[#222226] transition-colors duration-200"
+                className="block mb-3 group transition-colors duration-200 hover:bg-[#222226]"
+                style={{
+                  backgroundColor: "#1a1a1d",
+                  borderLeft: "6px solid #FF6A00",
+                }}
               >
                 <div className="p-8 md:p-10">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="text-[10px] font-black tracking-[0.15em] uppercase bg-sf-orange text-white px-3 py-1">
+                  <div className="flex items-center gap-3 mb-5 flex-wrap">
+                    <span
+                      className="text-[12px] font-black tracking-[0.14em] uppercase px-3 py-1"
+                      style={{ backgroundColor: "#FF6A00", color: "#0e0e10" }}
+                    >
                       Featured
                     </span>
                     {featured.tag && (
-                      <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-sf-orange">
+                      <span
+                        className="text-[12px] font-black tracking-[0.14em] uppercase"
+                        style={{ color: "#FFB800" }}
+                      >
                         {featured.tag}
                       </span>
                     )}
                   </div>
-                  <h2 className="font-condensed font-black text-[32px] md:text-[42px] uppercase leading-none text-sf-text mb-4 group-hover:text-sf-orange transition-colors duration-200">
+                  <h2 className="font-condensed font-black text-[36px] md:text-[52px] uppercase leading-none text-white mb-4 group-hover:text-[#FFB800] transition-colors duration-200">
                     {featured.headline}
                   </h2>
-                  <p className="text-sf-muted text-[14px] leading-relaxed mb-6 max-w-2xl">
+                  <p
+                    className="text-[16px] leading-relaxed mb-6 max-w-2xl"
+                    style={{ color: "#aaaaaa" }}
+                  >
                     {featured.excerpt}
                   </p>
-                  <div className="flex items-center gap-4 text-[11px] text-sf-muted">
+                  <div
+                    className="flex items-center gap-4 text-[13px] flex-wrap"
+                    style={{ color: "#aaaaaa" }}
+                  >
                     <span>{featured.author}</span>
                     <span>·</span>
                     <span>{featured.date}</span>
@@ -120,28 +177,47 @@ export default function NewsPage() {
             )}
 
             {/* Article grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {rest.map((article) => (
                 <Link
                   key={article.id}
                   to={`/news/${article.id}`}
-                  className="block bg-sf-surface p-6 group hover:bg-[#222226] transition-colors duration-200"
+                  className="flex flex-col p-7 group transition-colors duration-200 hover:bg-[#222226]"
+                  style={{
+                    backgroundColor: "#1a1a1d",
+                    borderTop: "4px solid #FF6A00",
+                  }}
                 >
                   {article.tag && (
-                    <span className="text-[10px] font-bold tracking-[0.12em] uppercase text-sf-orange block mb-3">
+                    <span
+                      className="self-start text-[11px] font-black tracking-[0.14em] uppercase px-2.5 py-1 mb-4"
+                      style={{ backgroundColor: "#FF6A00", color: "#0e0e10" }}
+                    >
                       {article.tag}
                     </span>
                   )}
-                  <h3 className="font-condensed font-black text-[22px] uppercase leading-tight text-sf-text mb-3 group-hover:text-sf-orange transition-colors duration-200">
+                  <h3 className="font-condensed font-black text-[26px] uppercase leading-tight text-white mb-3 group-hover:text-[#FFB800] transition-colors duration-200">
                     {article.headline}
                   </h3>
-                  <p className="text-sf-muted text-[13px] leading-relaxed mb-4 line-clamp-3">
+                  <p
+                    className="text-[14px] leading-relaxed mb-6 line-clamp-3"
+                    style={{ color: "#aaaaaa" }}
+                  >
                     {article.excerpt}
                   </p>
-                  <div className="flex items-center gap-3 text-[11px] text-sf-muted">
-                    <span>{article.author}</span>
-                    <span>·</span>
-                    <span>{article.read_time}</span>
+                  <div
+                    className="mt-auto flex items-center justify-between pt-4 text-[12px]"
+                    style={{ color: "#aaaaaa", borderTop: "1px solid #2a2a2e" }}
+                  >
+                    <span>
+                      {article.author} · {article.read_time}
+                    </span>
+                    <span
+                      className="font-condensed font-black text-[14px] tracking-widest uppercase"
+                      style={{ color: "#FF6A00" }}
+                    >
+                      Read →
+                    </span>
                   </div>
                 </Link>
               ))}
@@ -150,5 +226,5 @@ export default function NewsPage() {
         )}
       </section>
     </div>
-  )
-} 
+  );
+}

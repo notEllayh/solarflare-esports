@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Flame } from 'lucide-react'
 import { useNavigate, Link } from 'react-router-dom'
 import { membershipTiers, fanPerks, type MembershipTier } from '../data/siteData'
 import { useAuth } from '../context/useAuth'
@@ -203,7 +204,7 @@ export default function FlameSocietyPage() {
 
         <div className="relative z-10 max-w-3xl mx-auto">
           <div className="flex justify-center mb-6">
-            <div className="text-[56px]">🔥</div>
+            <Flame size={56} className="text-sf-orange" />
           </div>
           <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-sf-orange mb-4">
             Fan Membership
@@ -235,7 +236,7 @@ export default function FlameSocietyPage() {
               to="/flame-society/dashboard"
               className="inline-flex items-center gap-2 px-10 py-4 bg-sf-orange text-white text-[12px] font-bold tracking-[0.14em] uppercase hover:bg-orange-500 transition-colors duration-200"
             >
-              🔥 Go to Your Dashboard →
+              Go to Your Dashboard →
             </Link>
           )}
         </div>
@@ -251,7 +252,7 @@ export default function FlameSocietyPage() {
         <div className="bg-[#1a0a00] border-y border-sf-orange">
           <div className="max-w-275 mx-auto px-6 md:px-12 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="text-[24px]">🔥</span>
+              <Flame size={24} className="text-sf-orange" />
               <div>
                 <p className="font-condensed font-black text-[18px] uppercase text-white leading-tight">
                   You're already a Flame Society member!

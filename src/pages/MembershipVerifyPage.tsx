@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Flame, XCircle } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { useAuth } from '../context/useAuth'
@@ -76,7 +77,7 @@ export default function MembershipVerifyPage() {
 
           {status === 'success' && (
             <>
-              <div className="text-[64px] mb-6">🔥</div>
+              <Flame size={64} className="mx-auto mb-6 text-sf-orange" />
               <h2 className="font-condensed font-black text-[36px] uppercase text-sf-text mb-3">
                 Welcome to Flame Society!
               </h2>
@@ -104,7 +105,7 @@ export default function MembershipVerifyPage() {
 
           {status === 'error' && (
             <>
-              <div className="text-[64px] mb-6">❌</div>
+              <XCircle size={64} className="mx-auto mb-6 text-red-500" />
               <h2 className="font-condensed font-black text-[28px] uppercase text-sf-text mb-3">
                 Verification Failed
               </h2>

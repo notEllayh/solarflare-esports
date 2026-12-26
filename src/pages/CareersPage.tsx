@@ -30,7 +30,7 @@ function JobCard({ job }: { job: JobRole }) {
               <span className={`text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 ${deptColors[job.department] ?? 'bg-white/10 text-sf-muted'}`}>
                 {job.department}
               </span>
-              <span className="text-[12px] text-sf-muted">📍 {job.location}</span>
+              <span className="text-[12px] text-sf-muted">{job.location}</span>
               <span className="text-[12px] text-sf-muted">⏱ {job.type}</span>
             </div>
           </div>
@@ -91,9 +91,9 @@ export default function CareersPage() {
         {/* Values strip */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0.5 mb-16">
           {[
-            { icon: '🔥', title: 'High Performance', desc: 'We operate like the athletes we support — with discipline, focus, and a relentless drive to be the best.' },
-            { icon: '🌍', title: 'Global & Remote-First', desc: 'Our team spans continents. We hire the best regardless of timezone and build culture across borders.' },
-            { icon: '🚀', title: 'Fast-Moving', desc: 'Esports moves at the speed of a flick shot. We make decisions fast, learn faster, and always push forward.' },
+            { icon: '', title: 'High Performance', desc: 'We operate like the athletes we support — with discipline, focus, and a relentless drive to be the best.' },
+            { icon: '', title: 'Global & Remote-First', desc: 'Our team spans continents. We hire the best regardless of timezone and build culture across borders.' },
+            { icon: '', title: 'Fast-Moving', desc: 'Esports moves at the speed of a flick shot. We make decisions fast, learn faster, and always push forward.' },
           ].map((v) => (
             <div key={v.title} className="bg-sf-surface p-8">
               <div className="text-[32px] mb-4">{v.icon}</div>

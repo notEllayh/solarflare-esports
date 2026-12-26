@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import { countryLabel } from '../lib/country'
 import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { teamDetails, players } from '../data/siteData'
@@ -55,13 +56,6 @@ export default function TeamDetailPage() {
             maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%)',
           }}
         />
-        {/* Giant emoji watermark */}
-        <div
-          className="absolute right-5 top-12.5 text-[320px] leading-none pointer-events-none select-none"
-          style={{ opacity: 0.03 }}
-        >
-          {team.emoji}
-        </div>
 
         <div className="relative z-10 max-w-275 mx-auto px-6 md:px-12 pt-12 pb-16">
           {/* Breadcrumb */}
@@ -77,7 +71,6 @@ export default function TeamDetailPage() {
             <div className="max-w-2xl">
               {/* Category tag */}
               <div className="inline-flex items-center gap-2 border border-sf-border px-3 py-1.5 mb-5">
-                <span className="text-[18px]">{team.emoji}</span>
                 <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-sf-orange">
                   {team.category}
                 </span>
@@ -186,7 +179,7 @@ export default function TeamDetailPage() {
                           </div>
                         )}
                         <div className="absolute top-2 right-2 text-[14px] leading-none">
-                          {player.country}
+                          {countryLabel(player.country)}
                         </div>
                         <div
                           className="absolute inset-x-0 bottom-0 h-2/3 pointer-events-none"
