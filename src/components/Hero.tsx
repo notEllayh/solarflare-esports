@@ -26,7 +26,7 @@ export default function Hero() {
             style={{
               backgroundColor: "#1a1a1d",
               color: "#FFB800",
-              borderLeft: "4px solid #FF6A00",
+              borderLeft: "4px solid #FF6A00", borderTopLeftRadius: "18px",
             }}
           >
             <span
@@ -38,7 +38,7 @@ export default function Hero() {
 
           <div
             className="font-condensed font-black uppercase leading-[0.9] tracking-tight"
-            style={{ fontSize: "clamp(56px, 8vw, 104px)" }}
+            style={{ fontSize: "clamp(40px, 8vw, 104px)" }}
           >
             <motion.span
               className="block text-white"
@@ -137,7 +137,7 @@ export default function Hero() {
             className="absolute -bottom-2 -right-2 w-10 h-10"
             style={{
               borderBottom: "4px solid #FF6A00",
-              borderRight: "4px solid #FF6A00",
+              borderRight: "4px solid #FF6A00", borderBottomRightRadius: "18px",
             }}
           />
         </motion.div>

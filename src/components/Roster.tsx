@@ -37,7 +37,7 @@ function PlayerCard({ player }: { player: Player }) {
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <span
-              className="font-condensed font-black text-[72px] select-none"
+              className="font-condensed font-black text-[49px] md:text-[72px] select-none"
               style={{ color: "#3a3a3f" }}
             >
               {player.alias.charAt(0)}
@@ -135,7 +135,7 @@ export default function Roster() {
           </p>
           <h2
             className="font-condensed font-black uppercase leading-[0.92] text-white"
-            style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
+            style={{ fontSize: "clamp(29px, 6vw, 72px)" }}
           >
             The
             <br />

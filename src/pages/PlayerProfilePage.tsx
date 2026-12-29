@@ -35,7 +35,7 @@ function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
       >
         {eyebrow}
       </span>
-      <h2 className="font-condensed font-black text-[44px] uppercase text-white leading-none">{title}</h2>
+      <h2 className="font-condensed font-black text-[30px] md:text-[44px] uppercase text-white leading-none">{title}</h2>
     </div>
   )
 }
@@ -176,7 +176,7 @@ export default function PlayerProfilePage() {
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <span className="font-condensed font-black text-[96px] select-none" style={{ color: '#3a3a3f' }}>
+                  <span className="font-condensed font-black text-[65px] md:text-[96px] select-none" style={{ color: '#3a3a3f' }}>
                     {player.alias.charAt(0)}
                   </span>
                 </div>
@@ -211,7 +211,7 @@ export default function PlayerProfilePage() {
 
               <h1
                 className="font-condensed font-black uppercase leading-[0.9] text-white mb-2"
-                style={{ fontSize: 'clamp(56px, 10vw, 120px)' }}
+                style={{ fontSize: 'clamp(40px, 10vw, 120px)' }}
               >
                 {player.alias}
               </h1>
@@ -325,7 +325,7 @@ export default function PlayerProfilePage() {
                       className="px-6 py-6 flex flex-col gap-2"
                       style={{ backgroundColor: '#1a1a1d', borderTop: '4px solid #FF6A00' }}
                     >
-                      <span className="font-condensed font-black text-[44px] leading-none" style={{ color: '#FF6A00' }}>
+                      <span className="font-condensed font-black text-[30px] md:text-[44px] leading-none" style={{ color: '#FF6A00' }}>
                         {stat.value}
                       </span>
                       <span className="text-[11px] font-black tracking-[0.16em] uppercase" style={{ color: '#aaaaaa' }}>

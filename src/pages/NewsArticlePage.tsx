@@ -184,7 +184,7 @@ export default function NewsArticlePage() {
         className="min-h-screen flex flex-col items-center justify-center text-center px-6"
         style={{ backgroundColor: "#0e0e10" }}
       >
-        <h1 className="font-condensed font-black text-[56px] uppercase text-white mb-6">
+        <h1 className="font-condensed font-black text-[38px] md:text-[56px] uppercase text-white mb-6">
           Article Not Found
         </h1>
         <button
@@ -244,7 +244,7 @@ export default function NewsArticlePage() {
           {/* Headline */}
           <h1
             className="font-condensed font-black uppercase leading-[0.95] text-white mb-6"
-            style={{ fontSize: "clamp(38px, 6vw, 76px)" }}
+            style={{ fontSize: "clamp(27px, 6vw, 76px)" }}
           >
             {article.headline}
           </h1>

@@ -21,22 +21,22 @@ export default function FeaturedMerch() {
     <section
       className="overflow-hidden"
       style={{
-        backgroundColor: "#141416",
+        backgroundColor: "#f4f4f2",
         borderTop: "4px solid #FF6A00",
-        borderBottom: "1px solid #2a2a2e",
+        borderBottom: "4px solid #0e0e10",
       }}
     >
       {/* ── Section Header ── */}
       <div className="max-w-275 mx-auto px-6 md:px-12 pt-16">
         <p
           className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
-          style={{ color: "#FF6A00" }}
+          style={{ color: "#C24E00" }}
         >
           Official Store
         </p>
         <h2
-          className="font-condensed font-black uppercase leading-none text-white"
-          style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
+          className="font-condensed font-black uppercase leading-none"
+          style={{ fontSize: "clamp(29px, 6vw, 72px)", color: "#0e0e10" }}
         >
           Rep the Flare
         </h2>
@@ -48,7 +48,7 @@ export default function FeaturedMerch() {
         <div className="order-2 md:order-1">
           <p
             className="font-condensed font-black text-[14px] tracking-[0.18em] uppercase mb-6"
-            style={{ color: "#aaaaaa" }}
+            style={{ color: "#5a5a60" }}
           >
             Featured Drop {current + 1} of {featured.length}
           </p>
@@ -61,15 +61,15 @@ export default function FeaturedMerch() {
           </span>
 
           <h3
-            className="font-condensed font-black uppercase leading-none text-white mb-5"
-            style={{ fontSize: "clamp(38px, 5vw, 64px)" }}
+            className="font-condensed font-black uppercase leading-none mb-5"
+            style={{ fontSize: "clamp(27px, 5vw, 64px)", color: "#0e0e10" }}
           >
             {product.name}
           </h3>
 
           <p
-            className="font-condensed font-black text-[52px] leading-none mb-7"
-            style={{ color: "#FFB800" }}
+            className="font-condensed font-black text-[35px] md:text-[52px] leading-none mb-7"
+            style={{ color: "#C24E00" }}
           >
             ₦
             {product.price.toLocaleString("en-NG", {
@@ -84,7 +84,7 @@ export default function FeaturedMerch() {
               <div
                 key={color}
                 className="w-7 h-7"
-                style={{ background: color, border: "2px solid #3a3a3f" }}
+                style={{ background: color, border: "2px solid #0e0e10", borderRadius: "999px" }}
               />
             ))}
           </div>
@@ -92,8 +92,8 @@ export default function FeaturedMerch() {
           {/* CTA */}
           <Link
             to="/shop"
-            className="inline-flex items-center gap-3 px-9 py-4 font-condensed font-black text-[17px] tracking-widest uppercase text-white hover:brightness-110 transition-all duration-200"
-            style={{ backgroundColor: "#FF6A00" }}
+            className="inline-flex items-center gap-3 px-9 py-4 font-condensed font-black text-[17px] tracking-widest uppercase hover:bg-[#0e0e10] hover:text-white transition-colors duration-200"
+            style={{ backgroundColor: "#FF6A00", color: "#0e0e10" }}
           >
             View Product
             <ArrowUpRight size={18} />
@@ -104,16 +104,16 @@ export default function FeaturedMerch() {
             <button
               onClick={prev}
               aria-label="Previous product"
-              className="w-11 h-11 flex items-center justify-center text-white text-lg font-bold cursor-pointer hover:bg-white hover:text-black transition-colors"
-              style={{ border: "2px solid #FFFFFF" }}
+              className="w-11 h-11 flex items-center justify-center text-lg font-bold cursor-pointer hover:bg-[#0e0e10] hover:text-white transition-colors"
+              style={{ border: "2px solid #0e0e10", color: "#0e0e10" }}
             >
               ←
             </button>
             <button
               onClick={next}
               aria-label="Next product"
-              className="w-11 h-11 flex items-center justify-center text-white text-lg font-bold cursor-pointer hover:bg-white hover:text-black transition-colors"
-              style={{ border: "2px solid #FFFFFF" }}
+              className="w-11 h-11 flex items-center justify-center text-lg font-bold cursor-pointer hover:bg-[#0e0e10] hover:text-white transition-colors"
+              style={{ border: "2px solid #0e0e10", color: "#0e0e10" }}
             >
               →
             </button>
@@ -127,7 +127,7 @@ export default function FeaturedMerch() {
                   style={{
                     width: i === current ? "28px" : "10px",
                     height: "4px",
-                    background: i === current ? "#FF6A00" : "#3a3a3f",
+                    background: i === current ? "#FF6A00" : "#c9c9c4",
                   }}
                 />
               ))}
@@ -143,7 +143,7 @@ export default function FeaturedMerch() {
               aspectRatio: "1/1",
               maxWidth: "500px",
               backgroundColor: "#1a1a1d",
-              border: "1px solid #2a2a2e",
+              borderRadius: "16px",
             }}
           >
             {isImage(product.emoji) ? (

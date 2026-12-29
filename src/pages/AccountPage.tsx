@@ -1,8 +1,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { Shirt, Users, Star, X, Check } from 'lucide-react'
+import { Shirt, Users, Star, X, Check, Gift } from 'lucide-react'
 import { useAuth } from '../context/useAuth'
 import { api } from '../lib/api'
+import { getWelcomePerk, PERK_PERCENT, PERK_DAYS } from '../lib/welcomePerk'
+import { isFoundingFan, getSavedJersey, saveJersey } from '../lib/memberBenefits'
 import SEO from '../components/SEO'
 import PageHero from '../components/PageHero'
 
@@ -71,6 +73,9 @@ function CardTitle({ children }: { children: string }) {
 export default function AccountPage() {
   const { user, session, signOut, loading } = useAuth()
   const navigate = useNavigate()
+  const perk = getWelcomePerk(user)
+  const founding = isFoundingFan(user)
+  const savedJersey = getSavedJersey(user)
 
   const [activeTab,   setActiveTab]   = useState<Tab>('Profile')
   const [profile,     setProfile]     = useState<Profile>({ name: '', bio: '', avatar_url: '' })
@@ -204,6 +209,46 @@ export default function AccountPage() {
             <>
               {/* ── PROFILE TAB ── */}
               {activeTab === 'Profile' && (
+                <div className="flex flex-col gap-6">
+                  {perk && (
+                    <div
+                      className="p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5"
+                      style={{ backgroundColor: '#1a1a1d', borderLeft: '6px solid ' + (perk.status === 'active' ? '#FF6A00' : '#3a3a3f') }}
+                    >
+                      <div className="flex items-start gap-4">
+                        <Gift size={32} color={perk.status === 'active' ? '#FF6A00' : '#3a3a3f'} className="shrink-0" />
+                        <div>
+                          <p className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-1" style={{ color: '#FF6A00' }}>
+                            Welcome Perk
+                          </p>
+                          <h3 className="font-condensed font-black text-[28px] uppercase text-white leading-tight">
+                            {perk.status === 'active' && `${PERK_PERCENT}% off anything in the shop`}
+                            {perk.status === 'used' && 'Welcome perk used'}
+                            {perk.status === 'expired' && 'Welcome perk expired'}
+                          </h3>
+                          <p className="text-[14px] mt-1" style={{ color: '#aaaaaa' }}>
+                            {perk.status === 'active' && `One use only. Expires ${perk.expiresAt.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })} (${perk.daysLeft} ${perk.daysLeft === 1 ? 'day' : 'days'} left). Applied automatically at checkout.`}
+                            {perk.status === 'used' && 'Thanks for shopping with us.'}
+                            {perk.status === 'expired' && `The ${PERK_DAYS}-day window has passed.`}
+                          </p>
+                          {perk.status === 'active' && (
+                            <p className="text-[12px] font-black tracking-[0.14em] uppercase mt-3" style={{ color: '#FFB800' }}>
+                              Code: {perk.code}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      {perk.status === 'active' && (
+                        <Link
+                          to="/shop"
+                          className="shrink-0 px-8 py-4 font-condensed font-black text-[16px] tracking-widest uppercase text-center transition-colors hover:bg-white"
+                          style={{ backgroundColor: '#FF6A00', color: '#0e0e10' }}
+                        >
+                          Shop Now
+                        </Link>
+                      )}
+                    </div>
+                  )}
                 <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6">
 
                   {/* Left: avatar + quick links */}
@@ -218,6 +263,14 @@ export default function AccountPage() {
                         {profile.name || 'Solar Flare Fan'}
                       </p>
                       <p className="text-[13px] mt-1 break-all" style={{ color: '#aaaaaa' }}>{user.email}</p>
+                      {founding && (
+                        <span
+                          className="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 text-[11px] font-black tracking-[0.14em] uppercase"
+                          style={{ backgroundColor: '#FFB800', color: '#0e0e10', borderRadius: '9999px' }}
+                        >
+                          <Star size={12} fill="#0e0e10" /> Founding Fan
+                        </span>
+                      )}
                     </div>
 
                     <div className="w-full flex flex-col gap-2 pt-5" style={{ borderTop: '2px solid #2a2a2e' }}>
@@ -313,6 +366,7 @@ export default function AccountPage() {
                     </div>
                   </div>
                 </div>
+                </div>
               )}
 
               {/* ── FAVOURITES TAB ── */}
@@ -353,7 +407,7 @@ export default function AccountPage() {
                                   />
                                 ) : (
                                   <div className="w-full h-full flex items-center justify-center">
-                                    <span className="font-condensed font-black text-[64px]" style={{ color: '#3a3a3f' }}>
+                                    <span className="font-condensed font-black text-[44px] md:text-[64px]" style={{ color: '#3a3a3f' }}>
                                       {player.alias.charAt(0)}
                                     </span>
                                   </div>
@@ -402,6 +456,37 @@ export default function AccountPage() {
                         </div>
                       ))}
                     </div>
+                  </div>
+
+                  <div className="p-8" style={card}>
+                    <CardTitle>Saved Jersey Details</CardTitle>
+                    {savedJersey && (savedJersey.size || savedJersey.name || savedJersey.number) ? (
+                      <>
+                        <div className="flex flex-col gap-2 mb-5">
+                          {[
+                            { label: 'Size',   value: savedJersey.size   || '-' },
+                            { label: 'Name',   value: savedJersey.name   || '-' },
+                            { label: 'Number', value: savedJersey.number || '-' },
+                          ].map((item) => (
+                            <div key={item.label} className="flex items-center justify-between gap-4 px-5 py-4" style={row}>
+                              <span className="text-[11px] font-black tracking-[0.16em] uppercase text-[#aaaaaa]">{item.label}</span>
+                              <span className="text-[13px] text-white font-semibold">{item.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <button
+                          onClick={() => saveJersey(null)}
+                          className="px-6 py-3 text-[12px] font-black tracking-[0.14em] uppercase text-white transition-colors hover:bg-[#3a3a3f]"
+                          style={{ backgroundColor: '#2a2a2e' }}
+                        >
+                          Clear Saved Details
+                        </button>
+                      </>
+                    ) : (
+                      <p className="text-[14px]" style={{ color: '#aaaaaa' }}>
+                        Nothing saved yet. Choose a size in the shop and we will remember it for next time.
+                      </p>
+                    )}
                   </div>
 
                   <div className="p-8" style={{ backgroundColor: '#1a1a1d', borderTop: '4px solid #ff5c5c' }}>

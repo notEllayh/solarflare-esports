@@ -15,7 +15,7 @@ export default function HomePage() {
       <SEO
         url="/"
         title="Home"
-        description="Solar Flare Esports — Born to compete. Built to win. Official home of Free Fire, Chess, eFootball and EA FC 25 competitive teams."
+        description="Solar Flare Esports — Born to compete. Built to win. Official home of Free Fire, Chess, eFootball and EA FC 27 competitive teams."
       />
       <Hero />
       {/* <SponsorsBar /> */}

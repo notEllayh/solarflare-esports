@@ -1,4 +1,5 @@
 import { stats } from "../data/siteData";
+import CountUp from "./CountUp";
 
 // Repeat the stats so one "half" of the track is wider than any screen,
 // then render that half twice so the loop is seamless.
@@ -12,9 +13,9 @@ function StatItem({ value, label }: { value: string; label: string }) {
     >
       <span
         className="font-condensed font-black leading-none"
-        style={{ fontSize: "clamp(44px, 6vw, 68px)", color: "#0e0e10" }}
+        style={{ fontSize: "clamp(32px, 6vw, 68px)", color: "#0e0e10" }}
       >
-        {value}
+        <CountUp value={value} />
       </span>
       <span
         className="font-condensed font-black text-[14px] md:text-[16px] tracking-[0.16em] uppercase leading-tight max-w-28"

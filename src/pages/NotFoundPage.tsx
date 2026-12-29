@@ -20,12 +20,12 @@ export default function NotFoundPage() {
           Error 404
         </span>
         <span
-          className="font-condensed font-black text-[120px] md:text-[200px] leading-none"
+          className="font-condensed font-black text-[82px] md:text-[200px] leading-none"
           style={{ color: '#FF6A00' }}
         >
           404
         </span>
-        <h1 className="font-condensed font-black text-[36px] uppercase text-white mt-2 mb-4">
+        <h1 className="font-condensed font-black text-[24px] md:text-[36px] uppercase text-white mt-2 mb-4">
           Page Not Found
         </h1>
         <p className="text-[15px] max-w-sm leading-relaxed mb-10" style={{ color: '#aaaaaa' }}>

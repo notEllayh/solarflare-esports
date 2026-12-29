@@ -19,8 +19,8 @@ function StaffCard({ member }: { member: StaffMember }) {
 
   return (
     <div
-      className="relative group cursor-pointer transition-colors duration-200 hover:bg-[#222226]"
-      style={{ backgroundColor: "#1a1a1d", borderBottom: "4px solid #2a2a2e" }}
+      className="relative group cursor-pointer transition-colors duration-200 hover:bg-[#fff4ea]"
+      style={{ backgroundColor: "#ffffff", borderBottom: "4px solid #d6d6d1" }}
       onClick={() => setExpanded((prev) => !prev)}
     >
       {/* Image */}
@@ -38,7 +38,7 @@ function StaffCard({ member }: { member: StaffMember }) {
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <span
-              className="font-condensed font-black text-[72px] select-none"
+              className="font-condensed font-black text-[49px] md:text-[72px] select-none"
               style={{ color: "#3a3a3f" }}
             >
               {member.name.charAt(0)}
@@ -57,12 +57,12 @@ function StaffCard({ member }: { member: StaffMember }) {
 
       {/* Info */}
       <div className="p-5">
-        <h3 className="font-condensed font-black text-[24px] uppercase leading-tight text-white mb-1">
+        <h3 className="font-condensed font-black text-[24px] uppercase leading-tight text-[#0e0e10] mb-1">
           {member.name}
         </h3>
         <p
           className="text-[12px] font-black tracking-widest uppercase mb-3"
-          style={{ color: "#FF6A00" }}
+          style={{ color: "#C24E00" }}
         >
           {member.role}
         </p>
@@ -70,13 +70,13 @@ function StaffCard({ member }: { member: StaffMember }) {
         {expanded && (
           <p
             className="text-[14px] leading-relaxed pt-3 mb-2"
-            style={{ color: "#aaaaaa", borderTop: "1px solid #2a2a2e" }}
+            style={{ color: "#4a4a4f", borderTop: "1px solid #d6d6d1" }}
           >
             {member.bio}
           </p>
         )}
 
-        <p className="text-[12px] mt-2" style={{ color: "#aaaaaa" }}>
+        <p className="text-[12px] mt-2" style={{ color: "#4a4a4f" }}>
           {expanded ? "Click to collapse ↑" : "Click to read bio ↓"}
         </p>
       </div>
@@ -123,7 +123,7 @@ export default function AboutPage() {
               </p>
               <h2
                 className="font-condensed font-black uppercase leading-[0.92] text-white mb-6"
-                style={{ fontSize: "clamp(44px, 6vw, 72px)" }}
+                style={{ fontSize: "clamp(32px, 6vw, 72px)" }}
               >
                 Compete.
                 <br />
@@ -161,7 +161,7 @@ export default function AboutPage() {
                   <span
                     className="font-condensed font-black leading-none"
                     style={{
-                      fontSize: "clamp(34px, 5vw, 52px)",
+                      fontSize: "clamp(26px, 5vw, 52px)",
                       color: "#0e0e10",
                     }}
                   >
@@ -181,17 +181,21 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section style={{ borderBottom: "1px solid #2a2a2e" }}>
+      <section style={{
+        backgroundColor: "#f4f4f2",
+        borderTop: "4px solid #FF6A00",
+        borderBottom: "4px solid #0e0e10",
+      }}>
         <div className="max-w-275 mx-auto px-6 md:px-12 py-20">
           <p
             className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
-            style={{ color: "#FF6A00" }}
+            style={{ color: "#C24E00" }}
           >
             What We Stand For
           </p>
           <h2
-            className="font-condensed font-black uppercase leading-none text-white mb-12"
-            style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
+            className="font-condensed font-black uppercase leading-none text-[#0e0e10] mb-12"
+            style={{ fontSize: "clamp(29px, 6vw, 72px)" }}
           >
             Our Values
           </h2>
@@ -199,19 +203,20 @@ export default function AboutPage() {
             {teamValues.map((value) => (
               <div
                 key={value.title}
-                className="p-8 transition-colors duration-200 hover:bg-[#222226]"
+                className="p-8 transition-colors duration-200 hover:bg-[#fff4ea]"
                 style={{
-                  backgroundColor: "#1a1a1d",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e2e2de",
                   borderLeft: "5px solid #FF6A00",
                 }}
               >
-                <div className="mb-5" style={{ color: "#FF6A00" }}>{(() => { const Icon = valueIcons[value.icon] ?? Flame; return <Icon size={40} strokeWidth={1.75} />; })()}</div>
-                <h3 className="font-condensed font-black text-[26px] uppercase text-white mb-3">
+                <div className="mb-5" style={{ color: "#C24E00" }}>{(() => { const Icon = valueIcons[value.icon] ?? Flame; return <Icon size={40} strokeWidth={1.75} />; })()}</div>
+                <h3 className="font-condensed font-black text-[26px] uppercase text-[#0e0e10] mb-3">
                   {value.title}
                 </h3>
                 <p
                   className="text-[14px] leading-relaxed"
-                  style={{ color: "#aaaaaa" }}
+                  style={{ color: "#4a4a4f" }}
                 >
                   {value.description}
                 </p>
@@ -232,7 +237,7 @@ export default function AboutPage() {
           </p>
           <h2
             className="font-condensed font-black uppercase leading-none text-white mb-16"
-            style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
+            style={{ fontSize: "clamp(29px, 6vw, 72px)" }}
           >
             Our Journey
           </h2>
@@ -298,17 +303,21 @@ export default function AboutPage() {
       </section>
 
       {/* Staff */}
-      <section style={{ borderBottom: "1px solid #2a2a2e" }}>
+      <section style={{
+        backgroundColor: "#f4f4f2",
+        borderTop: "4px solid #FF6A00",
+        borderBottom: "4px solid #0e0e10",
+      }}>
         <div className="max-w-275 mx-auto px-6 md:px-12 py-20">
           <p
             className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
-            style={{ color: "#FF6A00" }}
+            style={{ color: "#C24E00" }}
           >
             The People Behind It
           </p>
           <h2
-            className="font-condensed font-black uppercase leading-[0.92] text-white mb-12"
-            style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
+            className="font-condensed font-black uppercase leading-[0.92] text-[#0e0e10] mb-12"
+            style={{ fontSize: "clamp(29px, 6vw, 72px)" }}
           >
             Leadership &<br />
             Staff

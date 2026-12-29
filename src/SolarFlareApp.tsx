@@ -18,6 +18,9 @@ import ScrollToTop from './components/ScrollToTop'
 import SplashScreen from './components/SplashScreen'
 import PageLoader from './components/PageLoader'
 import PageTransition from './components/PageTransition'
+import PageEffects from './components/PageEffects'
+import CursorTrail from './components/CursorTrail'
+import FlareMode from './components/FlareMode'
 
 // Lazy loaded pages — each becomes its own chunk
 const HomePage          = lazy(() => import('./pages/HomePage'))
@@ -31,6 +34,8 @@ const ShopPage          = lazy(() => import('./pages/ShopPage'))
 // const CareersPage       = lazy(() => import('./pages/CareersPage'))
 const ContactPage       = lazy(() => import('./pages/ContactPage'))
 // const FlameSocietyPage  = lazy(() => import('./pages/FlameSocietyPage'))
+const TrophyRoomPage     = lazy(() => import('./pages/TrophyRoomPage'))
+const FlameSocietyComingSoon = lazy(() => import('./pages/FlameSocietyComingSoon'))
 const AboutPage         = lazy(() => import('./pages/AboutPage'))
 const GalleryPage       = lazy(() => import('./pages/GalleryPage'))
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'))
@@ -59,6 +64,8 @@ function AnimatedRoutes() {
         <Route path="/shop"            element={<PageTransition><ShopPage /></PageTransition>} />
         <Route path="/contact"         element={<PageTransition><ContactPage /></PageTransition>} />
         <Route path="/account"         element={<PageTransition><AccountPage /></PageTransition>} />
+        <Route path="/trophy-room"     element={<PageTransition><TrophyRoomPage /></PageTransition>} />
+        <Route path="/flame-society"   element={<PageTransition><FlameSocietyComingSoon /></PageTransition>} />
         <Route path="/about"           element={<PageTransition><AboutPage /></PageTransition>} />
         <Route path="/gallery"         element={<PageTransition><GalleryPage /></PageTransition>} />
         <Route path="/privacy"         element={<PageTransition><PrivacyPolicyPage /></PageTransition>} />
@@ -103,6 +110,9 @@ export default function App() {
           transition: splashDone ? 'opacity 0.4s ease' : 'none',
         }}
       >
+        <PageEffects />
+        <CursorTrail />
+        <FlareMode />
         <Navbar />
         <ScrollToTopOnNavigate />
         <Suspense fallback={<PageLoader />}>

@@ -76,7 +76,7 @@ export default function NewsletterSignup() {
 
             <h2
               className="font-condensed font-black uppercase leading-[0.92] text-white mb-5"
-              style={{ fontSize: "clamp(44px, 7vw, 84px)" }}
+              style={{ fontSize: "clamp(32px, 7vw, 84px)" }}
             >
               Never Miss
               <br />

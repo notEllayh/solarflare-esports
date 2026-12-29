@@ -168,7 +168,7 @@ export default function Footer() {
           className="mt-14 mb-8 font-condensed font-black uppercase leading-none text-center select-none overflow-hidden"
           style={{
             color: "#1a1a1d",
-            fontSize: "clamp(48px, 13vw, 160px)",
+            fontSize: "clamp(35px, 13vw, 160px)",
             letterSpacing: "0.04em",
           }}
           aria-hidden="true"

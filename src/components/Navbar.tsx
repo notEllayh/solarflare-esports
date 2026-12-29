@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { navLinks } from "../data/siteData";
 import Search from "./Search";
 import { useAuth } from "../context/useAuth";
+import { Search as SearchIcon, User as UserIcon, ShoppingBag, LogOut } from "lucide-react";
 import logo from "../assets/Logos/RedLogo.png";
 
 export default function Navbar() {
@@ -39,137 +40,89 @@ export default function Navbar() {
     <>
       {/* ── Navbar ── */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-stretch justify-between pl-6 md:pl-12 h-17"
-        style={{
-          backgroundColor: "#0e0e10",
-          borderBottom: "3px solid #FF6A00",
-        }}
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between pl-6 lg:pl-12 lg:pr-10 md:pl-12 h-17"
+        style={{ backgroundColor: "#0e0e10" }}
       >
-        {/* Logo */}
-        <Link
-          to="/"
-          className="flex items-center gap-3 group z-10"
-          onClick={closeMenu}
-        >
-          <img
-            src={logo}
-            alt="Solar Flare Esports Logo"
-            className="w-8 h-8 object-contain group-hover:scale-110 transition-transform duration-200"
-          />
-          <span className="font-condensed font-black text-2xl tracking-wider uppercase text-white">
-            Solar <span style={{ color: "#FF6A00" }}>Flare</span>
-          </span>
-        </Link>
+        {/* Left — logo + links */}
+        <div className="flex items-center gap-8 xl:gap-10">
+          <Link
+            to="/"
+            className="flex items-center gap-3 group z-10"
+            onClick={closeMenu}
+            aria-label="Solar Flare Esports home"
+          >
+            <img
+              src={logo}
+              alt="Solar Flare Esports Logo"
+              className="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-200"
+            />
+            <span className="lg:hidden font-condensed font-black text-2xl tracking-wider uppercase text-white">
+              Solar <span style={{ color: "#FF6A00" }}>Flare</span>
+            </span>
+          </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-stretch">
-          {navLinks.map((link) => {
-            const active = isActive(link.href);
-            return (
-              <Link
-                key={link.label}
-                to={link.href}
-                className="relative flex items-center px-5 font-condensed font-black text-[15px] tracking-widest uppercase transition-colors duration-200 group"
-                style={{
-                  color: active ? "#FFFFFF" : "#aaaaaa",
-                  backgroundColor: active ? "#1a1a1d" : "transparent",
-                }}
-              >
-                <span className="group-hover:text-white transition-colors duration-200">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+            {navLinks.filter((l) => l.href !== "/").map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.label}
+                  to={link.href}
+                  className="relative py-2 font-condensed font-black text-[15px] xl:text-[17px] tracking-[0.06em] uppercase text-white group"
+                >
                   {link.label}
-                </span>
-                {/* Underline bar */}
-                <span
-                  className="absolute left-0 right-0 bottom-0 h-0.75 transition-transform duration-200 origin-left"
-                  style={{
-                    backgroundColor: "#FFB800",
-                    transform: active ? "scaleX(1)" : "scaleX(0)",
-                  }}
-                />
-                {!active && (
                   <span
-                    className="absolute left-0 right-0 bottom-0 h-0.75 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
-                    style={{ backgroundColor: "#FF6A00" }}
+                    className="absolute left-0 right-0 -bottom-0.5 h-0.5 origin-left transition-transform duration-200 group-hover:scale-x-100"
+                    style={{
+                      backgroundColor: "#FF6A00",
+                      transform: active ? "scaleX(1)" : "scaleX(0)",
+                    }}
                   />
-                )}
-              </Link>
-            );
-          })}
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Desktop right side */}
-        <div className="hidden md:flex items-stretch">
-          {/* Search */}
+        {/* Desktop right side — icons only */}
+        <div className="hidden lg:flex items-center gap-2">
           <button
             onClick={() => setSearchOpen(true)}
-            className="flex items-center gap-2 px-4 hover:bg-[#1a1a1d] transition-colors duration-200"
-            style={{ color: "#aaaaaa" }}
+            className="w-11 h-11 flex items-center justify-center text-white hover:text-[#FF6A00] transition-colors duration-200"
             aria-label="Search"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <kbd
-              className="hidden lg:block text-[10px] px-1.5 py-0.5 font-mono"
-              style={{ backgroundColor: "#2a2a2e", color: "#aaaaaa" }}
-            >
-              ⌘K
-            </kbd>
+            <SearchIcon size={22} strokeWidth={2.25} />
           </button>
-
-          {/* Auth */}
-          {user ? (
-            <div className="flex items-stretch">
-              <Link
-                to="/account"
-                className="flex items-center px-4 font-condensed font-black text-[14px] tracking-[0.08em] uppercase hover:bg-[#1a1a1d] hover:text-white transition-colors duration-200 max-w-40 truncate"
-                style={{ color: "#aaaaaa" }}
-              >
-                {user.user_metadata?.name || user.email}
-              </Link>
-              <button
-                onClick={signOut}
-                className="flex items-center px-4 font-condensed font-black text-[14px] tracking-[0.08em] uppercase hover:bg-[#1a1a1d] hover:text-white transition-colors duration-200"
-                style={{ color: "#aaaaaa" }}
-              >
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <Link
-              to="/login"
-              className="flex items-center px-5 font-condensed font-black text-[14px] tracking-[0.08em] uppercase hover:bg-[#1a1a1d] hover:text-white transition-colors duration-200"
-              style={{ color: "#aaaaaa" }}
+          <Link
+            to={user ? "/account" : "/login"}
+            className="w-11 h-11 flex items-center justify-center text-white hover:text-[#FF6A00] transition-colors duration-200"
+            aria-label={user ? "My account" : "Sign in"}
+            title={user ? "My account" : "Sign in"}
+          >
+            <UserIcon size={22} strokeWidth={2.25} />
+          </Link>
+          {user && (
+            <button
+              onClick={signOut}
+              className="w-11 h-11 flex items-center justify-center text-white hover:text-[#FF6A00] transition-colors duration-200"
+              aria-label="Sign out"
+              title="Sign out"
             >
-              Sign In
-            </Link>
+              <LogOut size={20} strokeWidth={2.25} />
+            </button>
           )}
-
-          {/* Shop CTA — slanted edge */}
           <Link
             to="/shop"
-            className="flex items-center pl-10 pr-8 font-condensed font-black text-[16px] tracking-widest uppercase text-white hover:brightness-110 transition-all duration-200"
-            style={{
-              backgroundColor: "#FF6A00",
-              clipPath: "polygon(18px 0, 100% 0, 100% 100%, 0 100%)",
-            }}
+            className="w-11 h-11 flex items-center justify-center text-white hover:text-[#FF6A00] transition-colors duration-200"
+            aria-label="Shop"
+            title="Shop"
           >
-            Shop
+            <ShoppingBag size={22} strokeWidth={2.25} />
           </Link>
         </div>
 
         {/* Mobile — search + hamburger */}
-        <div className="md:hidden flex items-center gap-1 pr-4 z-10">
+        <div className="lg:hidden flex items-center gap-1 pr-4 z-10">
           <button
             onClick={() => setSearchOpen(true)}
             className="w-10 h-10 flex items-center justify-center text-white hover:text-sf-orange transition-colors"
@@ -242,7 +195,7 @@ export default function Navbar() {
           opacity: menuOpen ? 1 : 0,
           pointerEvents: menuOpen ? "auto" : "none",
         }}
-        className="md:hidden"
+        className="lg:hidden"
       >
         <div className="flex flex-col h-full pt-17 px-6 pb-10 overflow-y-auto">
           {/* Nav links */}

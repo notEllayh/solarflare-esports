@@ -49,7 +49,7 @@ export default function NewsPage() {
   const rest = filtered.filter((a) => !a.featured);
 
   return (
-    <div style={{ backgroundColor: "#0e0e10" }}>
+    <div style={{ backgroundColor: "#f4f4f2" }}>
       <SEO
         url="/news"
         title="News"
@@ -74,9 +74,9 @@ export default function NewsPage() {
                   onClick={() => setFilter(d)}
                   className="px-5 py-2.5 font-condensed font-black text-[15px] tracking-widest uppercase transition-colors duration-200"
                   style={{
-                    backgroundColor: on ? "#FF6A00" : "#1a1a1d",
-                    color: on ? "#0e0e10" : "#FFFFFF",
-                    border: on ? "2px solid #FF6A00" : "2px solid #3a3a3f",
+                    backgroundColor: on ? "#FF6A00" : "#ffffff",
+                    color: on ? "#0e0e10" : "#0e0e10",
+                    border: on ? "2px solid #FF6A00" : "2px solid #c9c9c4",
                   }}
                 >
                   {d}
@@ -89,11 +89,11 @@ export default function NewsPage() {
         {loading ? (
           <div
             className="flex items-center justify-center py-20 gap-3"
-            style={{ color: "#aaaaaa" }}
+            style={{ color: "#4a4a4f" }}
           >
             <span
               className="w-6 h-6 rounded-full animate-spin block"
-              style={{ border: "2px solid #2a2a2e", borderTopColor: "#FF6A00" }}
+              style={{ border: "2px solid #d6d6d1", borderTopColor: "#FF6A00" }}
             />
             Loading news...
           </div>
@@ -101,26 +101,27 @@ export default function NewsPage() {
           <div
             className="p-8 text-center"
             style={{
-              backgroundColor: "#1a1a1d",
+              backgroundColor: "#ffffff",
+              border: "1px solid #e2e2de",
               borderTop: "4px solid #ff6b6b",
             }}
           >
-            <p className="font-condensed font-black text-[28px] uppercase text-white mb-2">
+            <p className="font-condensed font-black text-[28px] uppercase text-[#0e0e10] mb-2">
               Couldn't load the news
             </p>
-            <p className="text-[15px] mb-1" style={{ color: "#aaaaaa" }}>
+            <p className="text-[15px] mb-1" style={{ color: "#4a4a4f" }}>
               The news server didn't respond. Please try again in a moment.
             </p>
-            <p className="text-[12px]" style={{ color: "#777777" }}>
+            <p className="text-[12px]" style={{ color: "#5a5a60" }}>
               ({error})
             </p>
           </div>
         ) : articles.length === 0 ? (
           <div className="text-center py-20">
-            <p className="font-condensed font-black text-[32px] uppercase text-white mb-2">
+            <p className="font-condensed font-black text-[32px] uppercase text-[#0e0e10] mb-2">
               No articles yet
             </p>
-            <p className="text-[15px]" style={{ color: "#aaaaaa" }}>
+            <p className="text-[15px]" style={{ color: "#4a4a4f" }}>
               Check back soon for updates.
             </p>
           </div>
@@ -130,9 +131,10 @@ export default function NewsPage() {
             {featured && (
               <Link
                 to={`/news/${featured.id}`}
-                className="block mb-3 group transition-colors duration-200 hover:bg-[#222226]"
+                className="block mb-3 group transition-colors duration-200 hover:bg-[#fff4ea]"
                 style={{
-                  backgroundColor: "#1a1a1d",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e2e2de",
                   borderLeft: "6px solid #FF6A00",
                 }}
               >
@@ -147,24 +149,24 @@ export default function NewsPage() {
                     {featured.tag && (
                       <span
                         className="text-[12px] font-black tracking-[0.14em] uppercase"
-                        style={{ color: "#FFB800" }}
+                        style={{ color: "#C24E00" }}
                       >
                         {featured.tag}
                       </span>
                     )}
                   </div>
-                  <h2 className="font-condensed font-black text-[36px] md:text-[52px] uppercase leading-none text-white mb-4 group-hover:text-[#FFB800] transition-colors duration-200">
+                  <h2 className="font-condensed font-black text-[24px] md:text-[52px] uppercase leading-none text-[#0e0e10] mb-4 group-hover:text-[#C24E00] transition-colors duration-200">
                     {featured.headline}
                   </h2>
                   <p
                     className="text-[16px] leading-relaxed mb-6 max-w-2xl"
-                    style={{ color: "#aaaaaa" }}
+                    style={{ color: "#4a4a4f" }}
                   >
                     {featured.excerpt}
                   </p>
                   <div
                     className="flex items-center gap-4 text-[13px] flex-wrap"
-                    style={{ color: "#aaaaaa" }}
+                    style={{ color: "#4a4a4f" }}
                   >
                     <span>{featured.author}</span>
                     <span>·</span>
@@ -182,9 +184,10 @@ export default function NewsPage() {
                 <Link
                   key={article.id}
                   to={`/news/${article.id}`}
-                  className="flex flex-col p-7 group transition-colors duration-200 hover:bg-[#222226]"
+                  className="flex flex-col p-7 group transition-colors duration-200 hover:bg-[#fff4ea]"
                   style={{
-                    backgroundColor: "#1a1a1d",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #e2e2de",
                     borderTop: "4px solid #FF6A00",
                   }}
                 >
@@ -196,25 +199,25 @@ export default function NewsPage() {
                       {article.tag}
                     </span>
                   )}
-                  <h3 className="font-condensed font-black text-[26px] uppercase leading-tight text-white mb-3 group-hover:text-[#FFB800] transition-colors duration-200">
+                  <h3 className="font-condensed font-black text-[26px] uppercase leading-tight text-[#0e0e10] mb-3 group-hover:text-[#C24E00] transition-colors duration-200">
                     {article.headline}
                   </h3>
                   <p
                     className="text-[14px] leading-relaxed mb-6 line-clamp-3"
-                    style={{ color: "#aaaaaa" }}
+                    style={{ color: "#4a4a4f" }}
                   >
                     {article.excerpt}
                   </p>
                   <div
                     className="mt-auto flex items-center justify-between pt-4 text-[12px]"
-                    style={{ color: "#aaaaaa", borderTop: "1px solid #2a2a2e" }}
+                    style={{ color: "#4a4a4f", borderTop: "1px solid #d6d6d1" }}
                   >
                     <span>
                       {article.author} · {article.read_time}
                     </span>
                     <span
                       className="font-condensed font-black text-[14px] tracking-widest uppercase"
-                      style={{ color: "#FF6A00" }}
+                      style={{ color: "#C24E00" }}
                     >
                       Read →
                     </span>

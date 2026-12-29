@@ -11,7 +11,7 @@ export const divisionIdMap: Record<string, string> = {
   "Free Fire": "freefire",
   Chess: "chess",
   eFootball: "efootball",
-  "EA FC 26": "fc",
+  "EA FC 27": "fc",
 };
 
 export interface PlayerStat {
@@ -282,7 +282,7 @@ export const players: Player[] = [
     alias: "KINGNONEX",
     realName: "Babundo Richard",
     role: "Player",
-    division: "EA FC 26",
+    division: "EA FC 27",
     country: "NG",
     nationality: "Nigerian",
     age: 24,
@@ -712,7 +712,7 @@ export const matches: Match[] = [
   },
   {
     id: "match-008",
-    division: "EA FC 25",
+    division: "EA FC 27",
     tournament: "eChampions League",
     stage: "Semi Finals",
     date: "May 5, 2026",
@@ -724,7 +724,7 @@ export const matches: Match[] = [
   },
   {
     id: "match-009",
-    division: "EA FC 25",
+    division: "EA FC 27",
     tournament: "eChampions League",
     stage: "Quarter Finals",
     date: "April 23, 2026",
@@ -824,12 +824,15 @@ export const sponsors: Sponsor[] = [
 // Navigation links for header
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Teams", href: "/teams" },
+  { label: "Shop", href: "/shop" },
+  { label: "Esports", href: "/teams" },
   { label: "Partners", href: "/partners" },
   { label: "Gallery", href: "/gallery" },
   // { label: 'Schedule',  href: '/matches' },
   { label: "About", href: "/about" },
   { label: "News", href: "/news" },
+  { label: "Flame Society", href: "/flame-society" },
+  { label: "Trophy Room", href: "/trophy-room" },
   // { label: 'Careers',  href: '/careers' },
   // { label: 'Creators', href: '/creators' },
 ];
@@ -842,6 +845,8 @@ export interface Product {
   badge?: string;
   emoji: string;
   colors: string[];
+  /** ISO date (e.g. "2027-02-01T09:00:00Z"). Before this date only signed-in fans can see the product (early access). */
+  publicFrom?: string;
 }
 
 export interface JobRole {
@@ -1213,7 +1218,7 @@ export const milestones: Milestone[] = [
     year: "2026 - March 27th",
     title: "Expansion to 4 Divisions",
     description:
-      "We expand into Chess, eFootball, and EA FC26, growing the roster to over 10 athletes and bringing in dedicated coaching staff for each division.",
+      "We expand into Chess, eFootball, and EA FC 27, growing the roster to over 10 athletes and bringing in dedicated coaching staff for each division.",
   },
   {
     year: "2026 - April 29th",
@@ -1265,10 +1270,10 @@ export const staffMembers: StaffMember[] = [
   {
     id: "head-coach",
     name: "Eniola Reuben",
-    role: "Head Coach — EA FC26",
+    role: "Head Coach — EA FC 27",
     department: "Coaching",
     image: "/staff/eniolaReuben.png",
-    bio: "A former professional player turned elite coach, Eniola has spent a decade studying the game at the highest level. Under his guidance the Solar Flare EA FC26 squad has become one of Nigeria's most feared rosters.",
+    bio: "A former professional player turned elite coach, Eniola has spent a decade studying the game at the highest level. Under his guidance the Solar Flare EA FC 27 squad has become one of Nigeria's most feared rosters.",
   },
 ];
 
@@ -1489,7 +1494,7 @@ export const teamDetails: TeamDetail[] = [
   },
   {
     id: "fc",
-    game: "EA FC 26",
+    game: "EA FC 27",
     category: "Sports Sim",
     league: "Cade Elite League",
     region: "Nigeria",
@@ -1566,24 +1571,28 @@ export interface MediaItem {
   thumbnail: string;
   tag: string;
   featured?: boolean;
+  /** YouTube video id: plays in the gallery lightbox */
+  youtubeId?: string;
+  /** Self-hosted video file in /public */
+  videoUrl?: string;
+  /** Portrait video (Shorts) */
+  vertical?: boolean;
 }
 
 export const mediaCategories = [
   "All",
   "Photos",
   "Videos",
-  "Highlights",
   "Free Fire",
   "Chess",
   "eFootball",
-  "EA FC 25",
 ];
 
 export const mediaItems: MediaItem[] = [
   {
     id: "m1",
     type: "photo",
-    title: "Solar Flare FFWS AFRICA TEAM ROSTER",
+    title: "Solar Flare FFWS Africa team roster",
     division: "Free Fire",
     date: "Apr 17, 2026",
     thumbnail: "/media/Slf RoadToFfws.png",
@@ -1591,59 +1600,75 @@ export const mediaItems: MediaItem[] = [
     featured: true,
   },
   {
-    id: "m2",
-    type: "highlight",
-    title: "BLAZE — 5-kill clutch vs Storm Squad",
+    id: "v1",
+    type: "video",
+    title: "Exclusive Q&A with the Free Fire team",
     division: "Free Fire",
-    date: "Apr 20, 2026",
-    thumbnail: "/media/blaze-clutch.jpg",
-    tag: "Highlight",
+    date: "May 2026",
+    thumbnail: "https://img.youtube.com/vi/J0wWFfqjb64/maxresdefault.jpg",
+    tag: "Exclusive",
     featured: true,
+    youtubeId: "J0wWFfqjb64",
+    vertical: true,
   },
   {
-    id: "m3",
+    id: "v2",
     type: "video",
-    title: "Behind the Scenes — FFWS 2026 bootcamp",
+    title: "KingNonx vs Mitch: Elite League Week 1 highlights",
+    division: "eFootball",
+    date: "May 2026",
+    thumbnail: "https://img.youtube.com/vi/icuyAHiBBA8/maxresdefault.jpg",
+    tag: "Highlights",
+    youtubeId: "icuyAHiBBA8",
+    vertical: true,
+  },
+  {
+    id: "v3",
+    type: "video",
+    title: "Free Fire Clash Cup Nigeria 2026: Ep 1",
     division: "Free Fire",
-    date: "Apr 17, 2026",
-    thumbnail: "/media/bootcamp-bts.jpg",
-    tag: "BTS",
+    date: "Dec 2026",
+    thumbnail: "https://img.youtube.com/vi/0qnbMjhH_Cc/maxresdefault.jpg",
+    tag: "New",
+    youtubeId: "0qnbMjhH_Cc",
+    vertical: true,
+  },
+  {
+    id: "m7",
+    type: "video",
+    title: "Free Fire team Q&A: vibes and banter with the squad",
+    division: "Free Fire",
+    date: "Apr 4, 2026",
+    thumbnail: "",
+    tag: "Q&A",
+    videoUrl: "/media/freefire-teamq&a.mp4",
   },
   {
     id: "m4",
     type: "photo",
-    title: "Tennyson Live at Zone 4.2 Championship",
+    title: "Tennyson live at the Zone 4.2 Championship",
     division: "Chess",
     date: "Apr 25, 2026",
     thumbnail: "/media/tennyson-live.jpg",
     tag: "Tournament",
   },
   {
-    id: "m5",
-    type: "highlight",
-    title: "PHANTOM — back-to-back headshots in grand final",
-    division: "Free Fire",
-    date: "Apr 10, 2026",
-    thumbnail: "/media/phantom-hs.jpg",
-    tag: "Highlight",
+    id: "m11",
+    type: "photo",
+    title: "Tennyson deep in thought: Zone 4.2 Championship",
+    division: "Chess",
+    date: "Apr 29, 2026",
+    thumbnail: "/media/tennyson-deepthought.jpg",
+    tag: "Tournament",
   },
   {
     id: "m6",
     type: "photo",
-    title: "Solar Flare free fire team photo — Spring 2026",
+    title: "Solar Flare Free Fire team photo: Spring 2026",
     division: "Free Fire",
     date: "Apr 8, 2026",
     thumbnail: "/media/freefire-team.jpeg",
     tag: "Media Day",
-  },
-  {
-    id: "m7",
-    type: "video",
-    title: "Free fire team q&a session - Vibes and banter with the squad",
-    division: "Free Fire",
-    date: "Apr 4, 2026",
-    thumbnail: "/media/freefire-teamq&a.mp4",
-    tag: "Q&A",
   },
   {
     id: "m8",
@@ -1655,37 +1680,9 @@ export const mediaItems: MediaItem[] = [
     tag: "Media Day",
   },
   {
-    id: "m9",
-    type: "highlight",
-    title: "EA FC 25 — hat-trick in eChampions quarter final",
-    division: "EA FC 25",
-    date: "Mar 30, 2026",
-    thumbnail: "/media/fc-hattrick.jpg",
-    tag: "Highlight",
-  },
-  {
-    id: "m10",
-    type: "video",
-    title: "Solar Flare — 2025 Season Recap",
-    division: "Free Fire",
-    date: "Mar 25, 2026",
-    thumbnail: "/media/season-recap.jpg",
-    tag: "Recap",
-    featured: true,
-  },
-  {
-    id: "m11",
-    type: "photo",
-    title: "Tennyson deep in thought — Zone 4.2 Championship",
-    division: "Chess",
-    date: "Apr 29, 2026",
-    thumbnail: "/media/tennyson-deepthought.jpg",
-    tag: "Tournament",
-  },
-  {
     id: "m12",
     type: "photo",
-    title: "Jersey reveal — Solar Flare 2026 kit",
+    title: "Jersey reveal: Solar Flare 2026 kit",
     division: "Free Fire",
     date: "Mar 3, 2026",
     thumbnail: "/media/SlfMainJersey.png",
@@ -1913,7 +1910,7 @@ export const accessibilitySections: LegalSection[] = [
 
 // Footer Links
 export const footerLinks = {
-  //Teams:        ['Free Fire', 'Chess', 'eFootball', 'EA FC 26', 'Coming Soon...'],
+  //Teams:        ['Free Fire', 'Chess', 'eFootball', 'EA FC 27', 'Coming Soon...'],
   Company: ["About Us", "Careers", "Press", "Partners", "Contact"],
   Community: ["Flame Society", "Discord", "Shop", "Events", "Gallery"],
   Support: ["FAQ", "Shipping Info", "Returns", "Size Guide", "Get in Touch"],

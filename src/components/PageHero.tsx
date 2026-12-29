@@ -29,7 +29,7 @@ export default function PageHero({ eyebrow, title, subtitle }: PageHeroProps) {
         </p>
         <h1
           className="font-condensed font-black uppercase leading-[0.92] text-white mb-4"
-          style={{ fontSize: "clamp(52px, 8vw, 96px)" }}
+          style={{ fontSize: "clamp(37px, 8vw, 96px)" }}
         >
           {title}
         </h1>

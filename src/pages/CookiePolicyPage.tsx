@@ -115,7 +115,7 @@ export default function CookiePolicyPage() {
             </p>
             <h2
               className="font-condensed font-black uppercase leading-none text-white mb-3"
-              style={{ fontSize: "clamp(36px, 5vw, 56px)" }}
+              style={{ fontSize: "clamp(26px, 5vw, 56px)" }}
             >
               Manage Your Cookies
             </h2>

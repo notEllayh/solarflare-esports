@@ -73,6 +73,25 @@ export default function SignupPage() {
           </div>
         ) : (
           <>
+            <ul className="flex flex-col gap-2 mb-6">
+              {[
+                '10% off your first shop order',
+                'Early access to new jersey drops',
+                'Saved size, name and number for fast reorders',
+                'Founding Fan badge for early members',
+              ].map((perk) => (
+                <li key={perk} className="flex items-center gap-3 text-[14px] text-white">
+                  <span
+                    className="w-5 h-5 shrink-0 flex items-center justify-center"
+                    style={{ backgroundColor: '#FF6A00', color: '#0e0e10', borderRadius: '9999px' }}
+                  >
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  {perk}
+                </li>
+              ))}
+            </ul>
+
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
               <div>
                 <label className={authLabel}>Full Name</label>

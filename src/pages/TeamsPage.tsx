@@ -38,17 +38,18 @@ function DivisionCard({
       onMouseLeave={() => setHovered(false)}
       className="relative flex flex-col justify-between p-5 md:p-6 w-full text-left min-h-44 transition-colors duration-200"
       style={{
-        backgroundColor: active ? "#FF6A00" : hovered ? "#222226" : "#1a1a1d",
+        border: "1px solid #e2e2de",
+        backgroundColor: active ? "#FF6A00" : hovered ? "#fff4ea" : "#ffffff",
         borderLeft: active
           ? "5px solid #FFB800"
           : hovered
             ? "5px solid #FF6A00"
-            : "5px solid #2a2a2e",
+            : "5px solid #d6d6d1",
       }}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[40px] md:text-[48px] leading-none select-none">
-          <Gamepad2 size="1em" strokeWidth={1.75} color={active ? "#0e0e10" : "#FF6A00"} />
+        <span className="text-[27px] md:text-[48px] leading-none select-none">
+          <Gamepad2 size="1em" strokeWidth={1.75} color={active ? "#0e0e10" : "#C24E00"} />
         </span>
         {active && (
           <span
@@ -63,19 +64,19 @@ function DivisionCard({
       <div className="mt-6">
         <span
           className="text-[11px] font-black tracking-[0.14em] uppercase block mb-1 truncate"
-          style={{ color: active ? "#0e0e10" : "#FF6A00" }}
+          style={{ color: active ? "#0e0e10" : "#C24E00" }}
         >
           {division.category}
         </span>
         <h3
           className="font-condensed font-black text-[24px] md:text-[28px] uppercase leading-none truncate"
-          style={{ color: active ? "#0e0e10" : "#FFFFFF" }}
+          style={{ color: active ? "#0e0e10" : "#0e0e10" }}
         >
           {division.game}
         </h3>
         <p
           className="text-[13px] mt-1.5 truncate"
-          style={{ color: active ? "#0e0e10" : "#aaaaaa" }}
+          style={{ color: active ? "#0e0e10" : "#4a4a4f" }}
         >
           {division.playerCount} Players
         </p>
@@ -89,8 +90,8 @@ function PlayerCard({ player }: { player: Player }) {
   return (
     <Link
       to={`/roster/${player.id}`}
-      className="relative block group transition-colors duration-200 hover:bg-[#222226]"
-      style={{ backgroundColor: "#1a1a1d", borderBottom: "4px solid #2a2a2e" }}
+      className="relative block group transition-colors duration-200 hover:bg-[#fff4ea]"
+      style={{ backgroundColor: "#ffffff", borderBottom: "4px solid #d6d6d1" }}
     >
       <div
         className="relative h-72 overflow-hidden"
@@ -106,7 +107,7 @@ function PlayerCard({ player }: { player: Player }) {
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <span
-              className="font-condensed font-black text-[96px] uppercase select-none"
+              className="font-condensed font-black text-[65px] md:text-[96px] uppercase select-none"
               style={{ color: "#3a3a3f" }}
             >
               {player.alias.charAt(0)}
@@ -124,16 +125,16 @@ function PlayerCard({ player }: { player: Player }) {
       </div>
 
       <div className="p-5">
-        <h3 className="font-condensed font-black text-[28px] uppercase text-white leading-none truncate">
+        <h3 className="font-condensed font-black text-[28px] uppercase text-[#0e0e10] leading-none truncate">
           {player.alias}
         </h3>
         <p
           className="text-[12px] font-black tracking-[0.12em] uppercase mt-2"
-          style={{ color: "#FF6A00" }}
+          style={{ color: "#C24E00" }}
         >
           {player.role}
         </p>
-        <p className="text-[14px] mt-1" style={{ color: "#aaaaaa" }}>
+        <p className="text-[14px] mt-1" style={{ color: "#4a4a4f" }}>
           {player.real_name}
         </p>
 
@@ -200,11 +201,11 @@ export default function TeamsPage() {
   };
 
   return (
-    <div style={{ backgroundColor: "#0e0e10" }}>
+    <div style={{ backgroundColor: "#f4f4f2" }}>
       <SEO
         url="/teams"
         title="Teams & Roster"
-        description="Solar Flare Esports divisions and full player roster across Free Fire, Chess, eFootball and EA FC 25."
+        description="Solar Flare Esports divisions and full player roster across Free Fire, Chess, eFootball and EA FC 27."
       />
 
       <PageHero
@@ -218,17 +219,17 @@ export default function TeamsPage() {
         <div className="mb-8">
           <p
             className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
-            style={{ color: "#FF6A00" }}
+            style={{ color: "#C24E00" }}
           >
             Our Divisions
           </p>
           <h2
-            className="font-condensed font-black uppercase leading-none text-white"
-            style={{ fontSize: "clamp(36px, 5vw, 60px)" }}
+            className="font-condensed font-black uppercase leading-none text-[#0e0e10]"
+            style={{ fontSize: "clamp(26px, 5vw, 60px)" }}
           >
             Where We Compete
           </h2>
-          <p className="text-[15px] mt-3" style={{ color: "#aaaaaa" }}>
+          <p className="text-[15px] mt-3" style={{ color: "#4a4a4f" }}>
             Click a division to filter the roster below.
           </p>
         </div>
@@ -254,13 +255,13 @@ export default function TeamsPage() {
           <div>
             <p
               className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-3"
-              style={{ color: "#FF6A00" }}
+              style={{ color: "#C24E00" }}
             >
               {activeFilter === "All" ? "All Divisions" : activeFilter}
             </p>
             <h2
-              className="font-condensed font-black uppercase leading-none text-white"
-              style={{ fontSize: "clamp(36px, 5vw, 60px)" }}
+              className="font-condensed font-black uppercase leading-none text-[#0e0e10]"
+              style={{ fontSize: "clamp(26px, 5vw, 60px)" }}
             >
               {activeFilter === "All" ? "Full Roster" : `${activeFilter} Squad`}
             </h2>
@@ -269,8 +270,8 @@ export default function TeamsPage() {
           {activeFilter !== "All" && (
             <button
               onClick={() => setActiveFilter("All")}
-              className="px-6 py-2.5 font-condensed font-black text-[15px] tracking-widest uppercase text-white hover:bg-white hover:text-black transition-colors duration-200"
-              style={{ border: "2px solid #FFFFFF" }}
+              className="px-6 py-2.5 font-condensed font-black text-[15px] tracking-widest uppercase text-[#0e0e10] hover:bg-[#0e0e10] hover:text-white transition-colors duration-200"
+              style={{ border: "2px solid #0e0e10" }}
             >
               ← All Players
             </button>
@@ -280,24 +281,24 @@ export default function TeamsPage() {
         {loading ? (
           <div
             className="flex items-center justify-center py-20 gap-3"
-            style={{ color: "#aaaaaa" }}
+            style={{ color: "#4a4a4f" }}
           >
             <span
               className="w-6 h-6 rounded-full animate-spin block"
-              style={{ border: "2px solid #2a2a2e", borderTopColor: "#FF6A00" }}
+              style={{ border: "2px solid #d6d6d1", borderTopColor: "#FF6A00" }}
             />
             Loading roster...
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20" style={{ color: "#aaaaaa" }}>
-            <p className="font-condensed font-black text-[28px] uppercase text-white mb-2">
+          <div className="text-center py-20" style={{ color: "#4a4a4f" }}>
+            <p className="font-condensed font-black text-[28px] uppercase text-[#0e0e10] mb-2">
               No players in this division yet
             </p>
             <p className="text-[15px]">Check back soon.</p>
           </div>
         ) : (
           <>
-            <p className="text-[14px] mb-6" style={{ color: "#aaaaaa" }}>
+            <p className="text-[14px] mb-6" style={{ color: "#4a4a4f" }}>
               {filtered.length} player{filtered.length !== 1 ? "s" : ""}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">

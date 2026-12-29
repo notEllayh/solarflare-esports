@@ -1,6 +1,7 @@
 import SEO from "../components/SEO";
 import { useState, type ReactNode } from "react";
-import { Camera, Play, Zap } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import { Camera, ChevronLeft, ChevronRight, Play, X, Zap } from "lucide-react";
 import { mediaItems, mediaCategories, type MediaItem } from "../data/siteData";
 import PageHero from "../components/PageHero";
 
@@ -41,27 +42,46 @@ function Lightbox({
         style={{ backgroundColor: "#1a1a1d", borderTop: "4px solid #FF6A00" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Image area */}
+        {/* Media area */}
         <div
-          className="relative w-full"
-          style={{ aspectRatio: "16/9", backgroundColor: "#2a2a2e" }}
+          className="relative w-full flex items-center justify-center overflow-hidden"
+          style={{
+            aspectRatio: item.vertical ? undefined : "16/9",
+            height: item.vertical ? "min(72vh, 640px)" : undefined,
+            backgroundColor: "#0e0e10",
+          }}
         >
-          {!imgError ? (
+          {item.youtubeId ? (
+            <iframe
+              key={item.id}
+              src={`https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0`}
+              title={item.title}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              className="h-full border-0"
+              style={{ aspectRatio: item.vertical ? "9/16" : "16/9", maxWidth: "100%" }}
+            />
+          ) : item.videoUrl ? (
+            <video
+              key={item.id}
+              src={item.videoUrl}
+              controls
+              autoPlay
+              playsInline
+              className="w-full h-full object-contain"
+            />
+          ) : !imgError ? (
             <img
               src={item.thumbnail}
               alt={item.title}
               onError={() => setImgError(true)}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-              <span className="text-[64px]">{typeIcons[item.type]}</span>
-              <p
-                className="text-[14px] text-center px-8"
-                style={{ color: "#aaaaaa" }}
-              >
-                {item.title}
-              </p>
+            <div className="flex flex-col items-center justify-center gap-3">
+              <span className="text-[44px] md:text-[64px]" style={{ color: "#3a3a3f" }}>
+                {typeIcons[item.type]}
+              </span>
             </div>
           )}
 
@@ -78,34 +98,16 @@ function Lightbox({
           <button
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-3 right-3 w-10 h-10 text-white flex items-center justify-center text-2xl hover:bg-[#FF6A00] transition-colors duration-200"
-            style={{ backgroundColor: "#0e0e10" }}
+            className="absolute top-3 right-3 w-10 h-10 text-white flex items-center justify-center hover:bg-[#FF6A00] hover:text-[#0e0e10] transition-colors duration-200"
+            style={{ backgroundColor: "#0e0e10", borderRadius: "10px" }}
           >
-            ×
-          </button>
-
-          {/* Prev / Next */}
-          <button
-            onClick={onPrev}
-            aria-label="Previous"
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 text-white flex items-center justify-center hover:bg-[#FF6A00] transition-colors duration-200"
-            style={{ backgroundColor: "#0e0e10" }}
-          >
-            ←
-          </button>
-          <button
-            onClick={onNext}
-            aria-label="Next"
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 text-white flex items-center justify-center hover:bg-[#FF6A00] transition-colors duration-200"
-            style={{ backgroundColor: "#0e0e10" }}
-          >
-            →
+            <X size={20} />
           </button>
         </div>
 
         {/* Caption */}
-        <div className="px-6 py-5 flex items-start justify-between gap-6">
-          <div>
+        <div className="px-6 py-5 flex items-center justify-between gap-6">
+          <div className="min-w-0">
             <h3 className="font-condensed font-black text-[26px] uppercase text-white leading-tight mb-1">
               {item.title}
             </h3>
@@ -121,6 +123,24 @@ function Lightbox({
                 {item.tag}
               </span>
             </div>
+          </div>
+          <div className="flex gap-2 shrink-0">
+            <button
+              onClick={onPrev}
+              aria-label="Previous"
+              className="w-11 h-11 text-white flex items-center justify-center hover:bg-[#FF6A00] hover:text-[#0e0e10] transition-colors duration-200"
+              style={{ backgroundColor: "#2a2a2e", borderRadius: "10px" }}
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <button
+              onClick={onNext}
+              aria-label="Next"
+              className="w-11 h-11 text-white flex items-center justify-center hover:bg-[#FF6A00] hover:text-[#0e0e10] transition-colors duration-200"
+              style={{ backgroundColor: "#2a2a2e", borderRadius: "10px" }}
+            >
+              <ChevronRight size={22} />
+            </button>
           </div>
         </div>
       </div>
@@ -145,8 +165,9 @@ function MediaCard({
     <div
       className="relative flex flex-col h-full overflow-hidden cursor-pointer group"
       style={{
-        backgroundColor: hovered ? "#222226" : "#1a1a1d",
-        borderBottom: hovered ? "4px solid #FF6A00" : "4px solid #2a2a2e",
+        border: "1px solid #e2e2de",
+        backgroundColor: hovered ? "#fff4ea" : "#ffffff",
+        borderBottom: hovered ? "4px solid #FF6A00" : "4px solid #d6d6d1",
       }}
       onClick={onClick}
       onMouseEnter={() => setHovered(true)}
@@ -161,7 +182,15 @@ function MediaCard({
           aspectRatio: featured ? undefined : "4/3",
         }}
       >
-        {!imgError ? (
+        {item.videoUrl && !item.thumbnail ? (
+          <video
+            src={`${item.videoUrl}#t=0.5`}
+            muted
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        ) : !imgError && item.thumbnail ? (
           <img
             src={item.thumbnail}
             alt={item.title}
@@ -171,7 +200,7 @@ function MediaCard({
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <span className="text-[48px]" style={{ color: "#3a3a3f" }}>
+            <span className="text-[33px] md:text-[48px]" style={{ color: "#3a3a3f" }}>
               {typeIcons[item.type]}
             </span>
           </div>
@@ -194,17 +223,19 @@ function MediaCard({
           {item.division}
         </div>
 
-        {/* Play button for videos/highlights */}
+        {/* Play button for videos */}
         {(item.type === "video" || item.type === "highlight") && (
-          <div
-            className="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
-            style={{ opacity: hovered ? 1 : 0 }}
-          >
+          <div className="absolute inset-0 flex items-center justify-center">
             <div
-              className="w-14 h-14 flex items-center justify-center text-white text-xl"
-              style={{ backgroundColor: "#FF6A00" }}
+              className="w-14 h-14 flex items-center justify-center transition-transform duration-200"
+              style={{
+                backgroundColor: "#FF6A00",
+                color: "#0e0e10",
+                borderRadius: "9999px",
+                transform: hovered ? "scale(1.12)" : "scale(1)",
+              }}
             >
-              ▶
+              <Play size={24} fill="#0e0e10" />
             </div>
           </div>
         )}
@@ -213,7 +244,7 @@ function MediaCard({
       {/* Caption (solid bar under the image) */}
       <div className="p-4">
         <p
-          className={`font-condensed font-black uppercase leading-tight text-white mb-1.5 ${
+          className={`font-condensed font-black uppercase leading-tight text-[#0e0e10] mb-1.5 ${
             featured ? "text-[26px]" : "text-[18px]"
           }`}
         >
@@ -221,9 +252,9 @@ function MediaCard({
         </p>
         <div
           className="flex items-center gap-2 text-[12px]"
-          style={{ color: "#aaaaaa" }}
+          style={{ color: "#4a4a4f" }}
         >
-          <span className="font-bold" style={{ color: "#FF6A00" }}>
+          <span className="font-bold" style={{ color: "#C24E00" }}>
             {item.tag}
           </span>
           <span>·</span>
@@ -236,7 +267,11 @@ function MediaCard({
 
 // ── Page ──────────────────────────────────────────────────
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [searchParams] = useSearchParams();
+  const [activeCategory, setActiveCategory] = useState(() => {
+    const c = searchParams.get("cat");
+    return c && mediaCategories.includes(c) ? c : "All";
+  });
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filtered = mediaItems.filter((item) => {
@@ -272,10 +307,7 @@ export default function GalleryPage() {
       value: mediaItems.filter((m) => m.type === "video").length.toString(),
       label: "Videos",
     },
-    {
-      value: mediaItems.filter((m) => m.type === "highlight").length.toString(),
-      label: "Highlights",
-    },
+    { value: mediaItems.length.toString(), label: "Total" },
   ];
 
   return (
@@ -297,7 +329,8 @@ export default function GalleryPage() {
         subtitle="Photos, highlights, and behind-the-scenes moments from across the Solar Flare universe."
       />
 
-      <section className="max-w-275 mx-auto px-6 md:px-12 py-16">
+      <section style={{ backgroundColor: "#f4f4f2", borderTop: "4px solid #FF6A00", borderBottom: "4px solid #0e0e10" }}>
+      <div className="max-w-275 mx-auto px-6 md:px-12 py-16">
         {/* Stats strip */}
         <div className="grid grid-cols-3 gap-3 mb-10">
           {stats.map((s) => (
@@ -307,7 +340,7 @@ export default function GalleryPage() {
               style={{ backgroundColor: "#FF6A00" }}
             >
               <span
-                className="font-condensed font-black text-[44px] leading-none"
+                className="font-condensed font-black text-[30px] md:text-[44px] leading-none"
                 style={{ color: "#0e0e10" }}
               >
                 {s.value}
@@ -332,9 +365,9 @@ export default function GalleryPage() {
                 onClick={() => setActiveCategory(cat)}
                 className="font-condensed font-black text-[15px] tracking-widest uppercase px-5 py-2.5 transition-colors duration-200"
                 style={{
-                  backgroundColor: on ? "#FF6A00" : "#1a1a1d",
-                  color: on ? "#0e0e10" : "#FFFFFF",
-                  border: on ? "2px solid #FF6A00" : "2px solid #3a3a3f",
+                  backgroundColor: on ? "#FF6A00" : "#ffffff",
+                  color: on ? "#0e0e10" : "#0e0e10",
+                  border: on ? "2px solid #FF6A00" : "2px solid #c9c9c4",
                 }}
               >
                 {cat}
@@ -383,10 +416,10 @@ export default function GalleryPage() {
         {/* Empty state */}
         {filtered.length === 0 && (
           <div className="text-center py-24">
-            <p className="font-condensed font-black text-[36px] uppercase text-white">
+            <p className="font-condensed font-black text-[24px] md:text-[36px] uppercase text-[#0e0e10]">
               No media found
             </p>
-            <p className="text-[15px] mt-2" style={{ color: "#aaaaaa" }}>
+            <p className="text-[15px] mt-2" style={{ color: "#4a4a4f" }}>
               Try a different category.
             </p>
           </div>
@@ -395,24 +428,24 @@ export default function GalleryPage() {
         {/* Community CTA */}
         <div
           className="mt-16 p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
-          style={{ backgroundColor: "#1a1a1d", borderTop: "4px solid #FF6A00" }}
+          style={{ backgroundColor: "#ffffff", border: "1px solid #e2e2de", borderTop: "4px solid #FF6A00" }}
         >
           <div>
             <p
               className="font-condensed font-black text-[14px] tracking-[0.2em] uppercase mb-2"
-              style={{ color: "#FF6A00" }}
+              style={{ color: "#C24E00" }}
             >
               Community Content
             </p>
-            <h3 className="font-condensed font-black text-[34px] uppercase text-white leading-tight">
+            <h3 className="font-condensed font-black text-[34px] uppercase text-[#0e0e10] leading-tight">
               Share Your Solar Flare Moments
             </h3>
             <p
               className="text-[15px] mt-2 max-w-md leading-relaxed"
-              style={{ color: "#aaaaaa" }}
+              style={{ color: "#4a4a4f" }}
             >
               Tag us on social with{" "}
-              <span className="font-bold" style={{ color: "#FF6A00" }}>
+              <span className="font-bold" style={{ color: "#C24E00" }}>
                 #slfburnbright
               </span>{" "}
               and your content could be featured in the official gallery.
@@ -423,7 +456,7 @@ export default function GalleryPage() {
               href="https://x.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3 font-condensed font-black text-[16px] tracking-widest uppercase text-white hover:brightness-110 transition-all duration-200"
+              className="px-7 py-3 font-condensed font-black text-[16px] tracking-widest uppercase text-[#0e0e10] hover:brightness-110 transition-all duration-200"
               style={{ backgroundColor: "#FF6A00" }}
             >
               Post on X
@@ -432,13 +465,14 @@ export default function GalleryPage() {
               href="https://instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-2.5 font-condensed font-black text-[16px] tracking-widest uppercase text-white hover:bg-white hover:text-black transition-colors duration-200"
-              style={{ border: "2px solid #FFFFFF" }}
+              className="px-7 py-2.5 font-condensed font-black text-[16px] tracking-widest uppercase text-[#0e0e10] hover:bg-[#0e0e10] hover:text-white transition-colors duration-200"
+              style={{ border: "2px solid #0e0e10" }}
             >
               Post on Instagram
             </a>
           </div>
         </div>
+      </div>
       </section>
 
       {/* Lightbox */}
