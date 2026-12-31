@@ -9,6 +9,7 @@ const footerNav = {
     { label: "News", href: "/news" },
     { label: "Partners", href: "/partners" },
     { label: "Teams", href: "/teams" },
+    { label: "Creators", href: "/creators" },
   ],
   Community: [
     { label: "Discord", href: "https://discord.com" },

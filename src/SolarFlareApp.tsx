@@ -7,8 +7,6 @@ import SignupPage         from './pages/SignupPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import AccountPage from './pages/AccountPage'
 // HIDDEN FOR NOW — uncomment these (and the routes below) to bring the pages back
-// import CreatorsPage        from './pages/CreatorsPage'
-// import CreatorProfilePage  from './pages/CreatorProfilePage'
 // import MembershipVerifyPage from './pages/MembershipVerifyPage'
 // import FlameSocietyDashboard from './pages/FlameSocietyDashboard'
 import ScrollToTopOnNavigate from './components/ScrollToTopOnNavigate'
@@ -31,6 +29,8 @@ const NewsPage          = lazy(() => import('./pages/NewsPage'))
 const NewsArticlePage   = lazy(() => import('./pages/NewsArticlePage'))
 const PartnersPage      = lazy(() => import('./pages/PartnersPage'))
 const ShopPage          = lazy(() => import('./pages/ShopPage'))
+const CreatorsPage      = lazy(() => import('./pages/CreatorsPage'))
+const CreatorProfilePage = lazy(() => import('./pages/CreatorProfilePage'))
 // const CareersPage       = lazy(() => import('./pages/CareersPage'))
 const ContactPage       = lazy(() => import('./pages/ContactPage'))
 // const FlameSocietyPage  = lazy(() => import('./pages/FlameSocietyPage'))
@@ -63,6 +63,8 @@ function AnimatedRoutes() {
         <Route path="/partners"        element={<PageTransition><PartnersPage /></PageTransition>} />
         <Route path="/shop"            element={<PageTransition><ShopPage /></PageTransition>} />
         <Route path="/contact"         element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="/creators"        element={<PageTransition><CreatorsPage /></PageTransition>} />
+        <Route path="/creators/:id"    element={<PageTransition><CreatorProfilePage /></PageTransition>} />
         <Route path="/account"         element={<PageTransition><AccountPage /></PageTransition>} />
         <Route path="/trophy-room"     element={<PageTransition><TrophyRoomPage /></PageTransition>} />
         <Route path="/flame-society"   element={<PageTransition><FlameSocietyComingSoon /></PageTransition>} />
@@ -75,8 +77,6 @@ function AnimatedRoutes() {
 
         {/* HIDDEN FOR NOW — uncomment to bring back
         <Route path="/careers"                 element={<PageTransition><CareersPage /></PageTransition>} />
-        <Route path="/creators"                element={<PageTransition><CreatorsPage /></PageTransition>} />
-        <Route path="/creators/:id"            element={<PageTransition><CreatorProfilePage /></PageTransition>} />
         <Route path="/flame-society"           element={<PageTransition><FlameSocietyPage /></PageTransition>} />
         <Route path="/membership/verify"       element={<PageTransition><MembershipVerifyPage /></PageTransition>} />
         <Route path="/flame-society/dashboard" element={<PageTransition><FlameSocietyDashboard /></PageTransition>} />

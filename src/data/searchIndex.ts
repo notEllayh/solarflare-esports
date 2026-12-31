@@ -1,4 +1,4 @@
-import { players, news, divisions, teamDetails, partners, jobRoles } from './siteData'
+import { players, news, divisions, teamDetails, partners, jobRoles, creators } from './siteData'
 
 export interface SearchResult {
   id: string
@@ -60,6 +60,16 @@ export const searchIndex: SearchResult[] = [
     emoji:    '',
   })),
 
+  // Creators
+  ...creators.map((c) => ({
+    id:       `creator-${c.id}`,
+    title:    c.name,
+    subtitle: `${c.niche} · ${c.handle}`,
+    category: 'Creator',
+    href:     `/creators/${c.id}`,
+    emoji:    '',
+  })),
+
   // Jobs
   ...jobRoles.map((j) => ({
     id:       `job-${j.id}`,
@@ -75,5 +85,6 @@ export const searchIndex: SearchResult[] = [
   { id: 'page-shop',         title: 'Merch Store',    subtitle: 'Official Solar Flare merchandise',       category: 'Page', href: '/shop',          emoji: '' },
   { id: 'page-gallery',      title: 'Gallery',        subtitle: 'Photos, highlights and media',          category: 'Page', href: '/gallery',       emoji: '' },
   { id: 'page-contact',      title: 'Contact',        subtitle: 'Get in touch with Solar Flare',         category: 'Page', href: '/contact',       emoji: '' },
+  { id: 'page-creators',      title: 'Creators',       subtitle: 'The Solar Flare creator network',       category: 'Page', href: '/creators',      emoji: '' },
   { id: 'page-partners',     title: 'Partners',       subtitle: 'Our sponsors and brand partners',       category: 'Page', href: '/partners',      emoji: '' },
 ] 

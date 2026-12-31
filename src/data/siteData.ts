@@ -396,6 +396,8 @@ export interface Creator {
   bio: string;
   photo: string;
   banner: string;
+  /** Optional extra buttons on the profile, e.g. a sensi pack or Discord link */
+  links?: { label: string; href: string }[];
   socials: {
     platform: string;
     handle: string;
@@ -409,6 +411,12 @@ export interface Creator {
     views: string;
     platform: string;
     url: string;
+    /** YouTube video id (the part after v= or /shorts/). Plays inside the site. */
+    youtubeId?: string;
+    /** TikTok video id (the long number in the video link). Plays inside the site. */
+    tiktokId?: string;
+    /** Portrait video (Shorts / TikTok style) */
+    vertical?: boolean;
   }[];
 }
 
@@ -422,12 +430,19 @@ export const creators: Creator[] = [
     bio: "Get my Sensi + Edit Pack on my Tiktok bio.", // ← replace
     photo: "/players/ragnar.jpg", // ← replace with real image path
     banner: "/creators/ragnarbanner.jpg", // ← replace with real image path
+    links: [
+      // ← replace href with the real pack link when you have one
+      {
+        label: "Get the Sensi + Edit Pack",
+        href: "https://tiktok.com/@ragnar.exeee",
+      },
+    ],
     socials: [
       {
         platform: "TikTok",
         handle: "@ragnar.exeee",
         href: "https://tiktok.com/@ragnar.exeee",
-        followers: "130,000",
+        followers: "161,000",
       },
       {
         platform: "YouTube",
@@ -438,34 +453,23 @@ export const creators: Creator[] = [
       {
         platform: "Instagram",
         handle: "@ragnar.exe99",
-        href: "https://instagram.com/@ragnar.exe99",
+        href: "https://instagram.com/ragnar.exe99",
         followers: "6,200",
       },
     ],
+    // Latest videos: add real ones here. Example:
+    // { id: 1, title: "Video title", thumb: "", views: "12K views", platform: "YouTube",
+    //   url: "https://youtube.com/watch?v=VIDEO_ID", youtubeId: "VIDEO_ID" },
     content: [
       {
         id: 1,
-        title: "Recent Video Title 1",
-        thumb: "/creators/thumb1.jpg",
-        views: "0K views",
-        platform: "YouTube",
-        url: "#",
-      },
-      {
-        id: 2,
-        title: "Recent Video Title 2",
-        thumb: "/creators/thumb2.jpg",
-        views: "0K views",
+        title: "HI, it's RagnarExe (sensi / methods in bio)", // ← replace with the real caption
+        thumb: "",
+        views: "79.3K views",
         platform: "TikTok",
-        url: "#",
-      },
-      {
-        id: 3,
-        title: "Recent Video Title 3",
-        thumb: "/creators/thumb3.jpg",
-        views: "0K views",
-        platform: "Instagram",
-        url: "#",
+        url: "https://www.tiktok.com/@ragnar.exeee/video/7713629352444841236",
+        tiktokId: "7713629352444841236",
+        vertical: true,
       },
     ],
   },
@@ -483,51 +487,39 @@ export const creators: Creator[] = [
         platform: "TikTok",
         handle: "@kidaefb",
         href: "https://tiktok.com/@kidaefb",
-        followers: "100K",
+        followers: "218K",
       },
       {
         platform: "YouTube",
         handle: "@kidaefb",
         href: "https://youtube.com/@kidaefb",
-        followers: "1.3K",
+        followers: "8.5K",
       },
       {
         platform: "Instagram",
         handle: "@kidaefb",
-        href: "https://instagram.com/@kidaefb_",
-        followers: "200",
+        href: "https://instagram.com/kidaefb_",
+        followers: "10.1K",
       },
       {
         platform: "Kick",
         handle: "@kidaefb",
-        href: "https://kick.com/@kidaefb",
-        followers: "80",
+        href: "https://kick.com/kidaefb",
+        followers: "340",
       },
     ],
+    // Latest videos: add real ones here. Example:
+    // { id: 1, title: "Video title", thumb: "", views: "12K views", platform: "YouTube",
+    //   url: "https://youtube.com/watch?v=VIDEO_ID", youtubeId: "VIDEO_ID" },
     content: [
       {
         id: 1,
-        title: "Recent Video Title 1",
-        thumb: "/creators/thumb1.jpg",
-        views: "0K views",
+        title: "Kida vs Ivanious", // ← replace with the real title
+        thumb: "",
+        views: "44K views",
         platform: "YouTube",
-        url: "#",
-      },
-      {
-        id: 2,
-        title: "Recent Video Title 2",
-        thumb: "/creators/thumb2.jpg",
-        views: "0K views",
-        platform: "TikTok",
-        url: "#",
-      },
-      {
-        id: 3,
-        title: "Recent Video Title 3",
-        thumb: "/creators/thumb3.jpg",
-        views: "0K views",
-        platform: "Instagram",
-        url: "#",
+        url: "https://youtu.be/bFOkN7uxhuE",
+        youtubeId: "bFOkN7uxhuE",
       },
     ],
   },
@@ -545,45 +537,39 @@ export const creators: Creator[] = [
         platform: "TikTok",
         handle: "@bigjay_gaming",
         href: "https://tiktok.com/@bigjay_gaming",
-        followers: "4300",
+        followers: "59.4K",
       },
       {
         platform: "YouTube",
         handle: "@BIGJAYgaming01",
         href: "https://youtube.com/@BIGJAYgaming01",
-        followers: "460",
+        followers: "13.3K",
       },
       {
         platform: "Instagram",
         handle: "@bigjaygaming01",
-        href: "https://instagram.com/@bigjaygaming01",
-        followers: "180",
+        href: "https://instagram.com/bigjaygaming01",
+        followers: "2300",
+      },
+      {
+        platform: "Twitch",
+        handle: "@bigjaygaming01",
+        href: "https://twitch.tv/bigjaygaming01",
+        followers: "805",
       },
     ],
+    // Latest videos: add real ones here. Example:
+    // { id: 1, title: "Video title", thumb: "", views: "12K views", platform: "YouTube",
+    //   url: "https://youtube.com/watch?v=VIDEO_ID", youtubeId: "VIDEO_ID" },
     content: [
       {
-        id: 1,
-        title: "Recent Video Title 1",
-        thumb: "/creators/thumb1.jpg",
-        views: "0K views",
-        platform: "YouTube",
-        url: "#",
-      },
-      {
-        id: 2,
-        title: "Recent Video Title 2",
-        thumb: "/creators/thumb2.jpg",
-        views: "0K views",
-        platform: "TikTok",
-        url: "#",
-      },
-      {
         id: 3,
-        title: "Recent Video Title 3",
-        thumb: "/creators/thumb3.jpg",
-        views: "0K views",
-        platform: "Instagram",
-        url: "#",
+        title: "New Phase | Push Top 10", // ← replace with the real title
+        thumb: "",
+        views: "40K views",
+        platform: "YouTube",
+        url: "https://youtu.be/V7lvVIkVRO0",
+        youtubeId: "V7lvVIkVRO0",
       },
     ],
   },
@@ -826,6 +812,7 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Shop", href: "/shop" },
   { label: "Esports", href: "/teams" },
+  { label: "Creators", href: "/creators" },
   { label: "Partners", href: "/partners" },
   { label: "Gallery", href: "/gallery" },
   // { label: 'Schedule',  href: '/matches' },
@@ -834,7 +821,6 @@ export const navLinks = [
   { label: "Flame Society", href: "/flame-society" },
   { label: "Trophy Room", href: "/trophy-room" },
   // { label: 'Careers',  href: '/careers' },
-  // { label: 'Creators', href: '/creators' },
 ];
 
 export interface Product {

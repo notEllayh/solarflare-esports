@@ -40,11 +40,11 @@ export default function Navbar() {
     <>
       {/* ── Navbar ── */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between pl-6 lg:pl-12 lg:pr-10 md:pl-12 h-17"
+        className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between pl-6 lg:pl-6 xl:pl-12 lg:pr-4 xl:pr-10 md:pl-12 h-17"
         style={{ backgroundColor: "#0e0e10" }}
       >
         {/* Left — logo + links */}
-        <div className="flex items-center gap-8 xl:gap-10">
+        <div className="flex items-center gap-5 xl:gap-10">
           <Link
             to="/"
             className="flex items-center gap-3 group z-10"
@@ -61,14 +61,14 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-6 xl:gap-9">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-9">
             {navLinks.filter((l) => l.href !== "/").map((link) => {
               const active = isActive(link.href);
               return (
                 <Link
                   key={link.label}
                   to={link.href}
-                  className="relative py-2 font-condensed font-black text-[15px] xl:text-[17px] tracking-[0.06em] uppercase text-white group"
+                  className="relative py-2 whitespace-nowrap font-condensed font-black text-[14px] xl:text-[17px] tracking-[0.04em] xl:tracking-[0.06em] uppercase text-white group"
                 >
                   {link.label}
                   <span
@@ -207,7 +207,7 @@ export default function Navbar() {
                   key={link.label}
                   to={link.href}
                   onClick={closeMenu}
-                  className="font-condensed font-black uppercase leading-none py-5 px-4 transition-colors duration-200"
+                  className="font-condensed font-black uppercase leading-none py-3.5 sm:py-5 px-4 transition-colors duration-200"
                   style={{
                     fontSize: "28px",
                     color: active ? "#FFFFFF" : "#aaaaaa",
